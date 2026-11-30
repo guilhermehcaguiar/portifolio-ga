@@ -14,9 +14,9 @@ export const en: Dictionary = {
   skip: "Skip to content",
   newTab: " (opens in a new tab)",
   hero: {
-    kicker: "Software Developer",
+    kicker: "Full-stack developer",
     description:
-      "I study Computer Science and build web applications. Most of my current projects focus on front-end development, often through university coursework.",
+      "I’m a full-stack developer, and I build systems meant for real use, from the database to the interface. Some of them are already up and running.",
     projects: "View projects",
     contact: "Contact",
     featured: "View case study",

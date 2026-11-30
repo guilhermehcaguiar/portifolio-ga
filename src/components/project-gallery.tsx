@@ -187,7 +187,7 @@ export default function ProjectGallery({
         className="image-trigger"
         onClick={show}
         aria-haspopup="dialog"
-        aria-label={`${enlarge} — ${image.label}`}
+        aria-label={`${enlarge}: ${image.label}`}
       >
         <span className="gallery-image-stage" aria-busy={incoming !== null}>
           <Image
@@ -261,7 +261,7 @@ export default function ProjectGallery({
       <dialog
         ref={dialogRef}
         className="image-dialog"
-        aria-label={`${label} — ${image.label}`}
+        aria-label={`${label}: ${image.label}`}
         onClose={restore}
         onCancel={(event) => {
           event.preventDefault();

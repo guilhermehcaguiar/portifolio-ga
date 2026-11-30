@@ -42,8 +42,8 @@ export const hero: HeroData = {
 // Conteúdo baseado no perfil verificado e nas informações confirmadas pelo usuário.
 export const about: AboutData = {
   paragraphs: [
-    "Sou desenvolvedor de software e estou no quarto período de Ciência da Computação. No estágio em TI, trabalhei com suporte técnico, hardware e sistemas internos. Também desenvolvo aplicações web completas e já usei automação para simplificar rotinas de trabalho.",
-    "Num projeto, começo por entender quem vai usar a aplicação e onde o problema aparece. Depois acompanho o caminho dos dados entre a interface, as regras de negócio e o banco. Quando surge uma dúvida, consulto a documentação e faço um teste pequeno para entender o que está acontecendo.",
+    "Estou no 4º período de Ciência da Computação. Como jovem aprendiz, trabalho com suporte técnico, hardware e sistemas internos, resolvendo os problemas que aparecem no dia a dia da empresa.",
+    "Começo pelo problema. No AutoShop Payables, contas a pagar, fornecedores e relatórios estavam espalhados; hoje o processo é mais rápido e o planejamento financeiro cabe num fluxo só. No AutoFilter Search, achar a referência certa de filtro para cada veículo tomava tempo; a consulta ficou mais rápida e mais precisa.",
   ],
   focusAreas: [
     "Desenvolvimento full-stack",
@@ -440,8 +440,8 @@ export function getPortfolio(locale: Locale) {
     about: isEnglish
       ? {
           paragraphs: [
-            "I’m a software developer in my fourth semester of a computer science degree. My IT internship gave me hands-on experience with technical support, hardware and internal systems. I also build complete web applications and have used automation to simplify workflows.",
-            "I start a project by finding out who will use it and where the problem shows up. From there, I trace how data moves through the interface, application logic and database. If I’m unsure how something works, I read the documentation and put together a small test.",
+            "I’m in my 4th semester of Computer Science. As an IT apprentice, I handle technical support, hardware and internal systems, solving the problems that come up in the company’s day-to-day work.",
+            "I start with the problem. In AutoShop Payables, accounts payable, suppliers and reports were scattered; now the process is faster and financial planning fits into a single workflow. In AutoFilter Search, finding the right filter reference for each vehicle took time; lookups are now faster and more accurate.",
           ],
           focusAreas: [
             "Full-stack development",

@@ -148,7 +148,7 @@ export default function Navbar({
         <a
           href="#inicio"
           className="brand"
-          aria-label={`GA. — ${dict.footer.top}`}
+          aria-label={`GA., ${dict.footer.top}`}
         >
           GA<span>.</span>
         </a>
@@ -175,7 +175,7 @@ export default function Navbar({
         <div className="flex items-center gap-3">
           <div
             aria-label={dict.nav.language}
-            className="flex items-center rounded-full border border-border p-1 text-xs font-medium"
+            className="flex items-center rounded-full border border-border p-1 text-sm font-medium"
           >
             <Link
               href="/"

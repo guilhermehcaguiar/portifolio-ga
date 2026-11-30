@@ -65,3 +65,12 @@
 - Gradientes localizados e estados de foco, seleção e carregamento dão profundidade e retorno visual. O seletor de idioma tem alvos de 44 px. A paleta GA., Geist e a preferência por movimento reduzido continuam como base.
 
 - O card do Alambrado usa uma prévia de até 416 px com ampliação disponível e um rodapé compacto de contexto, resultado e tecnologias. Os controles de galeria continuam com 44 px de altura.
+
+## Revisão de design — 30/11/2026 (sobre a interface renovada)
+
+- Tracking dos títulos grandes aliviado (nome do Hero -0,045em, títulos de seção -0,035em): as letras se tocavam em tamanhos de display.
+- Hero ocupa a primeira tela (`min-height: 100svh`, conteúdo centralizado).
+- Escala de raios: 6 px (controles e chips), 12 px (mídias e painéis internos), 18 px (blocos e cards).
+- Tecnologias dos projetos em lista mono compacta, uma por linha, sem borda (mesmo estilo do case Alambrado); em cards internos e no destaque sem imagem, duas colunas a partir de 768 px.
+- Destaque sem imagem (TransLog) com colunas 1,25fr/1fr, sem o vazio no centro.
+- Seletor de idioma no mesmo tamanho de fonte dos links da navbar (14 px).

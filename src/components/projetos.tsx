@@ -28,8 +28,7 @@ function Actions({ project, dict }: { project: Project; dict: Dictionary }) {
           {dict.projects.website}
           <ActionArrow />
           <span className="sr-only">
-            {" "}
-            — {project.name}
+            , {project.name}
             {dict.newTab}
           </span>
         </a>
@@ -46,8 +45,7 @@ function Actions({ project, dict }: { project: Project; dict: Dictionary }) {
           {dict.projects.repository}
           <ActionArrow />
           <span className="sr-only">
-            {" "}
-            — {project.name}
+            , {project.name}
             {dict.newTab}
           </span>
         </a>
@@ -142,12 +140,12 @@ export default function Projetos({
                       },
                       {
                         src: "/projetos/alambrado-catalogo.webp",
-                        alt: `Alambrado — ${dict.projects.catalogImage}`,
+                        alt: `Alambrado, ${dict.projects.catalogImage}`,
                         label: dict.projects.catalogImage,
                       },
                       {
                         src: "/projetos/alambrado-carrinho.webp",
-                        alt: `Alambrado — ${dict.projects.cartImage}`,
+                        alt: `Alambrado, ${dict.projects.cartImage}`,
                         label: dict.projects.cartImage,
                       },
                     ]}

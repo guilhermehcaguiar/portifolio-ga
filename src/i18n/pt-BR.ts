@@ -14,9 +14,9 @@ export const ptBR: Dictionary = {
   skip: "Pular para o conteúdo",
   newTab: " (abre em uma nova aba)",
   hero: {
-    kicker: "Desenvolvedor de software",
+    kicker: "Desenvolvedor full-stack",
     description:
-      "Estudo Ciência da Computação e desenvolvo aplicações web. Meus projetos atuais são principalmente de front-end, muitos deles ligados à faculdade.",
+      "Sou desenvolvedor full-stack e construo sistemas para uso real, do banco de dados à interface. Parte do que desenvolvi já está em operação.",
     projects: "Ver projetos",
     contact: "Contato",
     featured: "Ver case",

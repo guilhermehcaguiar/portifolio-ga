@@ -8,7 +8,7 @@ export default function Footer({ dict }: { dict: Dictionary }) {
           <a
             className="brand"
             href="#inicio"
-            aria-label={`GA. — ${dict.footer.top}`}
+            aria-label={`GA., ${dict.footer.top}`}
           >
             GA<span>.</span>
           </a>

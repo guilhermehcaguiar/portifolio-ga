@@ -126,3 +126,7 @@ O portfólio foi publicado em [guilhermeaguiar-dev.vercel.app](https://guilherme
 ### Rolagem suave e revelação ao rolar — 30/11/2026
 
 Aplicadas sobre a interface renovada (commits de 25/11): rolagem suave e revelação ao rolar no padrão do site Atend-Car, ícones coloridos na Stack e `npm audit fix` (0 vulnerabilidades). Lint, typecheck, build e 50 testes aprovados. Relatório de análise em `docs/relatorio-melhorias-2026-11-30.md`; as mudanças de layout e texto dele foram superadas pela interface renovada. A versão anterior completa ficou na branch local `backup/revisao-design`.
+
+### Revisão de design com as três skills — 30/11/2026
+
+Autorizada pelo usuário sobre a interface renovada: tracking dos títulos, Hero em tela cheia, escala de raios, listas de tecnologias compactas, layout do TransLog, seletor de idioma e remoção de travessões em rótulos acessíveis. Lint, build e 50 testes aprovados; copy-lint 0 FAIL e 1 WARN. Sem commit.
