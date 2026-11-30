@@ -140,7 +140,7 @@ export default function BeyondTheCode({ interests, dict }: BeyondTheCodeProps) {
         {interests.length > 0 && (
           <div className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {interests.map((interest) => (
-              <article key={interest.key} className="interest-item">
+              <article key={interest.key} data-fade className="interest-item">
                 <div className="interest-icon">
                   {iconMap[interest.icon] ?? iconMap.sparkles}
                 </div>

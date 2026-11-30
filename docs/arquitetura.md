@@ -78,3 +78,9 @@ Nenhuma dependência ou biblioteca de animação foi adicionada.
 ## Prévia do projeto e estados da galeria
 
 A abertura usa a captura WebP já autorizada do catálogo do Alambrado, servida diretamente. O link leva ao case na própria página. Na galeria, a seleção representa a captura exibida. Enquanto uma nova captura carrega, um status traduzido informa o progresso e o controle solicitado tem indicação visual própria. Em caso de falha, a captura anterior permanece visível e a nova tentativa devolve o foco ao controle correspondente.
+
+## Rolagem suave e revelação ao rolar — 30/11/2026
+
+- `SmoothScroll` (`src/components/smooth-scroll.tsx`): Lenis 1.3.27 fixado, com a configuração do site Atend-Car (lerp 0.09, wheelMultiplier 0.9, âncoras em 1,3 s até o `scroll-margin-top`, hash no histórico e foco no destino). Skip-link, cliques com modificador, toque e teclado continuam nativos; dialog e menu mobile excluídos; desligado com movimento reduzido.
+- `MotionEnhancements`: títulos h2 (`data-words`, palavras separadas no servidor por `RevealWords`) sobem de uma máscara; blocos `data-fade` entram com fade e 22 px, 90 ms entre irmãos. O esconderijo só vale sob `html.js`; foco por teclado revela na hora; movimento reduzido mostra tudo. A subida usa `translate` para não conflitar com o hover.
+- Ícones de marca da Stack nas cores oficiais; cor com contraste abaixo de 3:1 sobre `--surface` usa `--primary`.

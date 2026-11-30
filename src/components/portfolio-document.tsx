@@ -6,6 +6,7 @@ import { email, person } from "@/data/portfolio";
 import Navbar from "./navbar";
 import Footer from "./footer";
 import MotionEnhancements from "./motion-enhancements";
+import SmoothScroll from "./smooth-scroll";
 import { getResume } from "@/lib/resume";
 import "@/app/globals.css";
 const sans = Geist({
@@ -38,8 +39,15 @@ export default function PortfolioDocument({
     <html
       lang={locale}
       className={`${sans.variable} ${mono.variable} antialiased`}
+      suppressHydrationWarning
     >
       <body>
+        {/* Runs before the content is parsed: hides reveal targets only when JS runs. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <a href="#conteudo" className="skip-link">
           {dict.skip}
         </a>
@@ -49,6 +57,7 @@ export default function PortfolioDocument({
         </main>
         <Footer dict={dict} />
         <MotionEnhancements />
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

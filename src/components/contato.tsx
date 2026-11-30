@@ -27,7 +27,7 @@ export default function Contato({
               title={dict.contact.title}
               lede={dict.contact.lede}
             />
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div data-fade className="mt-7 flex flex-wrap gap-3">
               <a href={`mailto:${email}`} className="button button-primary">
                 {dict.contact.email} <ActionArrow />
               </a>
@@ -38,7 +38,7 @@ export default function Contato({
               )}
             </div>
           </div>
-          <div className="contact-channels">
+          <div data-fade className="contact-channels">
             {[...channels]
               .sort(
                 (a, b) => Number(b.key === "email") - Number(a.key === "email"),

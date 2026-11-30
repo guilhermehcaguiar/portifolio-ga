@@ -35,12 +35,27 @@ interface StackProps {
   categories: StackCategory[];
 }
 
+// Brand colours from Simple Icons; a colour under 3:1 contrast on the card
+// surface (#111827), such as Next.js or Java black, falls back to --primary.
+function luminance(hex: string) {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const SURFACE_LUMINANCE = luminance("111827");
+function brandColour(hex: string) {
+  const contrast = (luminance(hex) + 0.05) / (SURFACE_LUMINANCE + 0.05);
+  return contrast >= 3 ? `#${hex}` : "var(--primary)";
+}
+
 function BrandIcon({ icon }: { icon: SimpleIcon }) {
   return (
     <svg
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-4 w-4 shrink-0"
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill={brandColour(icon.hex)}
       aria-hidden="true"
     >
       <path d={icon.path} />
@@ -150,6 +165,7 @@ export default function Stack({ categories, dict }: StackProps) {
             {visibleCategories.map((category) => (
               <article
                 key={category.key}
+                data-fade
                 className="stack-category"
               >
                 <h3 className="text-base font-semibold">

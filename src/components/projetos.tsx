@@ -107,6 +107,7 @@ export default function Projetos({
           <article
             id="projeto-alambrado"
             tabIndex={-1}
+            data-fade
             className="section-anchor featured-case mt-8 sm:mt-10"
           >
             <div className="featured-case-grid">
@@ -170,6 +171,7 @@ export default function Projetos({
             key={project.key}
             id={`projeto-${project.key}`}
             aria-labelledby={`${project.key}-title`}
+            data-fade
             className="section-anchor project-spotlight mt-6"
           >
             <div className="project-spotlight-copy min-w-0">
@@ -210,6 +212,7 @@ export default function Projetos({
             .map((project) => (
               <article
                 key={project.key}
+                data-fade
                 className="project-card internal-project flex flex-col p-5 sm:p-7"
               >
                 <p className="eyebrow">{project.type}</p>
@@ -227,11 +230,12 @@ export default function Projetos({
               </article>
             ))}
         </div>
-        <h3 className="mt-12 text-lg font-medium">{dict.projects.others}</h3>
+        <h3 data-fade className="mt-12 text-lg font-medium">{dict.projects.others}</h3>
         <div className="project-index mt-4">
           {projects.secondary.map((project) => (
             <details
               key={project.key}
+              data-fade
               className="project-accordion group"
             >
               <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 sm:px-5 [&::-webkit-details-marker]:hidden">

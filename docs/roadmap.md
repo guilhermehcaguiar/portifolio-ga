@@ -122,3 +122,7 @@ Build, lint e TypeScript aprovados. A revisão visual em Edge usou 390 e 1440 px
 ### Publicação na Vercel — 25/11/2026
 
 O portfólio foi publicado em [guilhermeaguiar-dev.vercel.app](https://guilhermeaguiar-dev.vercel.app/), com `SITE_URL` configurada em produção e integração com a branch `main` do GitHub. A primeira publicação usou os arquivos locais, incluindo o Beyond the Prompt e a atualização do Next.js para 16.4.6. As rotas `/`, `/en` e `/sitemap.xml` retornaram HTTP 200 no domínio público. A medição de desempenho em produção continua pendente.
+
+### Rolagem suave e revelação ao rolar — 30/11/2026
+
+Aplicadas sobre a interface renovada (commits de 25/11): rolagem suave e revelação ao rolar no padrão do site Atend-Car, ícones coloridos na Stack e `npm audit fix` (0 vulnerabilidades). Lint, typecheck, build e 50 testes aprovados. Relatório de análise em `docs/relatorio-melhorias-2026-11-30.md`; as mudanças de layout e texto dele foram superadas pela interface renovada. A versão anterior completa ficou na branch local `backup/revisao-design`.

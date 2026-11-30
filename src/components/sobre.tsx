@@ -22,6 +22,7 @@ export default function Sobre({
             {about.paragraphs.map((paragraph, index) => (
               <p
                 key={index}
+                data-fade
                 className={`leading-relaxed ${index === 0 ? "text-lg text-primary" : "text-secondary"}`}
               >
                 {paragraph}
@@ -29,7 +30,7 @@ export default function Sobre({
             ))}
           </div>
         </div>
-        <aside className="about-focus">
+        <aside data-fade className="about-focus">
           <h3 className="text-lg font-semibold">{dict.about.focus}</h3>
           <ul className="mt-4 divide-y divide-border">
             {about.focusAreas.map((area) => (
