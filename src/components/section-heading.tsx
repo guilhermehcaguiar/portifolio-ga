@@ -1,15 +1,18 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import type { SplitTitle } from "@/i18n/dictionary";
 
-interface SectionHeadingProps {
-  id: string;
-  title: string;
-  lede?: string;
-}
-
-// Headings rise word by word from a mask (Atend-Car pattern). Words are split
-// on the server, so the accessible name stays the same text.
-export function RevealWords({ text }: { text: string }) {
-  let index = 0;
+/**
+ * Palavras que sobem de uma máscara ao entrar na tela. A divisão acontece no
+ * servidor, então o nome acessível continua sendo o texto original.
+ */
+export function RevealWords({
+  text,
+  offset = 0,
+}: {
+  text: string;
+  offset?: number;
+}) {
+  let index = offset;
   return text.split(/(\s+)/).map((part, key) =>
     !part || /^\s+$/.test(part) ? (
       part
@@ -21,25 +24,56 @@ export function RevealWords({ text }: { text: string }) {
   );
 }
 
-export default function SectionHeading({
+const wordCount = (text: string) => text.trim().split(/\s+/).length;
+
+/** Título em duas partes: forte + leve, com a revelação palavra a palavra. */
+export function SplitHeading({
   id,
   title,
-  lede,
+  suffix,
+}: {
+  id: string;
+  title: SplitTitle | readonly [string];
+  suffix?: ReactNode;
+}) {
+  const [strong, light] = title;
+  return (
+    <h2 id={id} className="section-title" data-words>
+      <RevealWords text={strong} />
+      {light && (
+        <>
+          {" "}
+          <span className="light">
+            <RevealWords text={light} offset={wordCount(strong)} />
+          </span>
+        </>
+      )}
+      {suffix}
+    </h2>
+  );
+}
+
+interface SectionHeadingProps {
+  id: string;
+  index: number;
+  label: string;
+  title: SplitTitle | readonly [string];
+  suffix?: ReactNode;
+}
+
+export default function SectionHeading({
+  id,
+  index,
+  label,
+  title,
+  suffix,
 }: SectionHeadingProps) {
   return (
-    <div className="section-heading">
-      <h2
-        id={`${id}-title`}
-        data-words
-        className="section-title font-semibold text-primary"
-      >
-        <RevealWords text={title} />
-      </h2>
-      {lede && (
-        <p data-fade className="mt-4 max-w-2xl leading-relaxed text-secondary">
-          {lede}
-        </p>
-      )}
+    <div className="section-head">
+      <p className="section-index mono" aria-hidden="true">
+        {String(index).padStart(2, "0")} / {label}
+      </p>
+      <SplitHeading id={`${id}-title`} title={title} suffix={suffix} />
     </div>
   );
 }

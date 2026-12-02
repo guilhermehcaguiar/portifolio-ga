@@ -43,7 +43,7 @@ export const hero: HeroData = {
 export const about: AboutData = {
   paragraphs: [
     "Estou no 4º período de Ciência da Computação. Como jovem aprendiz, trabalho com suporte técnico, hardware e sistemas internos, resolvendo os problemas que aparecem no dia a dia da empresa.",
-    "Começo pelo problema. No AutoShop Payables, contas a pagar, fornecedores e relatórios estavam espalhados; hoje o processo é mais rápido e o planejamento financeiro cabe num fluxo só. No AutoFilter Search, achar a referência certa de filtro para cada veículo tomava tempo; a consulta ficou mais rápida e mais precisa.",
+    "No AutoShop Payables, contas a pagar, fornecedores e relatórios estavam espalhados; hoje o processo é mais rápido e o planejamento financeiro cabe num fluxo só. No AutoFilter Search, achar a referência certa de filtro para cada veículo tomava tempo; a consulta ficou mais rápida e mais precisa.",
   ],
   focusAreas: [
     "Desenvolvimento full-stack",
@@ -95,7 +95,12 @@ export const projects: ProjectsData = {
         "Vercel",
       ],
       isFeatured: true,
-      isAcademic: false,
+      kind: "public",
+      gallery: [
+        { key: "home", src: "/projetos/alambrado.webp" },
+        { key: "catalog", src: "/projetos/alambrado-catalogo.webp" },
+        { key: "cart", src: "/projetos/alambrado-carrinho.webp" },
+      ],
       deployUrl: "https://alambradowear.vercel.app/",
       repositoryUrl: "https://github.com/guilhermehcaguiar/alambrado",
     },
@@ -122,7 +127,7 @@ export const projects: ProjectsData = {
       ],
       // Uso operacional confirmado pelo usuário; URL de acesso público não fornecida.
       deployUrl: null,
-      isAcademic: false,
+      kind: "internal",
       repositoryUrl: "https://github.com/guilhermehcaguiar/AutoShop-Payables",
     },
     {
@@ -138,7 +143,7 @@ export const projects: ProjectsData = {
       technologies: ["Python", "Streamlit", "Pandas"],
       // PENDÊNCIA A5 — deploy público não confirmado (uso interno/local).
       deployUrl: null,
-      isAcademic: false,
+      kind: "internal",
       repositoryUrl: "https://github.com/guilhermehcaguiar/AutoFilter-Search",
     },
   ],
@@ -151,7 +156,7 @@ export const projects: ProjectsData = {
         "Projeto de extensão da Uninassau para ensinar estudantes do ensino médio a usar inteligência artificial com responsabilidade. Reúne uma oficina, uma trilha de estudos, um laboratório e um quiz.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lucide"],
       deployUrl: "https://beyondtheprompt-ia.vercel.app/",
-      isAcademic: true,
+      kind: "academic",
       repositoryUrl: "https://github.com/guilhermehcaguiar/beyondtheprompt",
       image: "/projetos/beyond-the-prompt.webp",
       imageAlt: "Arte do Beyond the Prompt com um diagrama de rede neural e referência à trilha, ao laboratório e ao quiz.",
@@ -172,7 +177,7 @@ export const projects: ProjectsData = {
         "PostgreSQL",
       ],
       deployUrl: "https://translogbr.vercel.app/",
-      isAcademic: true,
+      kind: "academic",
       repositoryUrl: "https://github.com/arthurniceass-jpg/translog",
     },
   ],
@@ -195,7 +200,7 @@ export const projects: ProjectsData = {
       ],
       // PENDÊNCIA A5 — deploy público não confirmado.
       deployUrl: null,
-      isAcademic: true,
+      kind: "academic",
       repositoryUrl: "https://github.com/guilhermehcaguiar/VetCare",
     },
     {
@@ -215,7 +220,7 @@ export const projects: ProjectsData = {
       ],
       // PENDÊNCIA A5 — deploy público não confirmado.
       deployUrl: null,
-      isAcademic: true,
+      kind: "academic",
       repositoryUrl: "https://github.com/guilhermehcaguiar/forma-store",
     },
     {
@@ -236,11 +241,22 @@ export const projects: ProjectsData = {
       ],
       // PENDÊNCIA A5 — deploy público não confirmado.
       deployUrl: null,
-      isAcademic: false,
+      // Etiqueta "Pessoal" aprovada pelo usuário no mockup de 02/12/2026.
+      kind: "personal",
       repositoryUrl: "https://github.com/guilhermehcaguiar/orbit",
     },
   ],
 };
+
+// Tecnologias oferecidas no filtro do índice de projetos.
+export const filterTechnologies = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Python",
+  "Java",
+  "PostgreSQL",
+] as const;
 
 export const stack: StackCategory[] = [
   {
@@ -436,12 +452,17 @@ export function getPortfolio(locale: Locale) {
     ferramentas: "Tools",
     explorando: "Exploring",
   };
+  const localized = {
+    main: projects.main.map(localizeProject),
+    spotlight: projects.spotlight.map(localizeProject),
+    secondary: projects.secondary.map(localizeProject),
+  };
   return {
     about: isEnglish
       ? {
           paragraphs: [
             "I’m in my 4th semester of Computer Science. As an IT apprentice, I handle technical support, hardware and internal systems, solving the problems that come up in the company’s day-to-day work.",
-            "I start with the problem. In AutoShop Payables, accounts payable, suppliers and reports were scattered; now the process is faster and financial planning fits into a single workflow. In AutoFilter Search, finding the right filter reference for each vehicle took time; lookups are now faster and more accurate.",
+            "In AutoShop Payables, accounts payable, suppliers and reports were scattered; now the process is faster and financial planning fits into a single workflow. In AutoFilter Search, finding the right filter reference for each vehicle took time; lookups are now faster and more accurate.",
           ],
           focusAreas: [
             "Full-stack development",
@@ -452,11 +473,13 @@ export function getPortfolio(locale: Locale) {
           ],
         }
       : about,
-    projects: {
-      main: projects.main.map(localizeProject),
-      spotlight: projects.spotlight.map(localizeProject),
-      secondary: projects.secondary.map(localizeProject),
-    },
+    projects: localized,
+    // Ordem do índice: principais, destaques acadêmicos e demais.
+    projectIndex: [
+      ...localized.main,
+      ...localized.spotlight,
+      ...localized.secondary,
+    ],
     stack: stack.map((category) => ({
       ...category,
       title: isEnglish ? categoryTitles[category.key] : category.title,

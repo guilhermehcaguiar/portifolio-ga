@@ -1,72 +1,65 @@
-import type { ContactChannel } from "@/types/portfolio";
 import type { Dictionary } from "@/i18n/dictionary";
-import { email } from "@/data/portfolio";
+import type { ContactChannel } from "@/types/portfolio";
+import CopyEmail from "./copy-email";
 import SectionHeading from "./section-heading";
-import ActionArrow from "./action-arrow";
-export default function Contato({
-  channels,
-  dict,
-  resume,
-}: {
+
+interface ContatoProps {
   channels: ContactChannel[];
+  email: string;
   dict: Dictionary;
   resume: string | null;
-}) {
+}
+
+export default function Contato({ channels, email, dict, resume }: ContatoProps) {
+  const { contact } = dict;
+  const profiles = channels.filter(
+    (channel) => channel.href && channel.key !== "email",
+  );
   return (
     <section
       id="contato"
-      tabIndex={-1}
+      className="section contact sheet"
       aria-labelledby="contato-title"
-      className="section"
+      tabIndex={-1}
     >
-      <div className="container">
-        <div className="contact-panel">
-          <div>
-            <SectionHeading
-              id="contato"
-              title={dict.contact.title}
-              lede={dict.contact.lede}
-            />
-            <div data-fade className="mt-7 flex flex-wrap gap-3">
-              <a href={`mailto:${email}`} className="button button-primary">
-                {dict.contact.email} <ActionArrow />
+      <div className="wrap">
+        <SectionHeading
+          id="contato"
+          index={6}
+          label={contact.label}
+          title={contact.title}
+        />
+        <CopyEmail
+          email={email}
+          label={contact.copy}
+          hint={contact.copyHint}
+          confirmation={contact.copied}
+        />
+        <ul className="contact-links">
+          {profiles.map((channel) => (
+            <li key={channel.key}>
+              <a href={channel.href!} target="_blank" rel="noopener noreferrer">
+                {channel.label}
+                <span className="sr-only">{dict.newTab}</span>
+                <span aria-hidden="true"> ↗</span>
               </a>
-              {resume && (
-                <a href={resume} download className="button button-secondary">
-                  {dict.contact.resume} <ActionArrow direction="down" />
-                </a>
-              )}
-            </div>
-          </div>
-          <div data-fade className="contact-channels">
-            {[...channels]
-              .sort(
-                (a, b) => Number(b.key === "email") - Number(a.key === "email"),
-              )
-              .filter((channel) => channel.href)
-              .map((channel) => {
-                const external = channel.href!.startsWith("https:");
-                return (
-                  <a
-                    key={channel.key}
-                    href={channel.href!}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="contact-link"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium">{channel.label}</span>
-                      <span className="mt-1 block text-sm leading-relaxed break-words text-secondary">
-                        {channel.handle}
-                      </span>
-                    </span>
-                    <ActionArrow />
-                    {external && <span className="sr-only">{dict.newTab}</span>}
-                  </a>
-                );
-              })}
-          </div>
-        </div>
+            </li>
+          ))}
+          <li>
+            <a href={`mailto:${email}`}>
+              {contact.openMail}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          </li>
+          {resume && (
+            <li>
+              <a href={resume} download>
+                {contact.resume}
+                <span aria-hidden="true"> ↓</span>
+              </a>
+            </li>
+          )}
+        </ul>
       </div>
     </section>
   );

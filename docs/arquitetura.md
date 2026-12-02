@@ -2,7 +2,7 @@
 
 ## Stack
 
-Next.js 16.4.6, React 19.3.0, TypeScript, Tailwind CSS 4, Geist/Geist Mono e Simple Icons. Playwright é dependência de desenvolvimento para checks de navegador. Node.js 22 é a versão de referência da CI e da produção. Use `npm ci` para reproduzir o lockfile.
+Next.js 16.4.6, React 19.3.0, TypeScript, CSS com tokens, Archivo/Martian Mono (`next/font`), three.js 0.187.0 e Lenis 1.3.27. Tailwind CSS e Simple Icons foram removidos no redesign de 02/12/2026. Playwright é dependência de desenvolvimento para checks de navegador. Node.js 22 é a versão de referência da CI e da produção. Use `npm ci` para reproduzir o lockfile.
 
 Next.js e eslint-config-next passaram de 16.4.0 para 16.4.3 em 26/10/2026 para corrigir vulnerabilidades reportadas pelo npm audit, não apenas por atualização de versão. A dependência transitiva Zod também recebeu correção compatível. O audit terminou sem vulnerabilidades conhecidas.
 
@@ -84,3 +84,37 @@ A abertura usa a captura WebP já autorizada do catálogo do Alambrado, servida 
 - `SmoothScroll` (`src/components/smooth-scroll.tsx`): Lenis 1.3.27 fixado, com a configuração do site Atend-Car (lerp 0.09, wheelMultiplier 0.9, âncoras em 1,3 s até o `scroll-margin-top`, hash no histórico e foco no destino). Skip-link, cliques com modificador, toque e teclado continuam nativos; dialog e menu mobile excluídos; desligado com movimento reduzido.
 - `MotionEnhancements`: títulos h2 (`data-words`, palavras separadas no servidor por `RevealWords`) sobem de uma máscara; blocos `data-fade` entram com fade e 22 px, 90 ms entre irmãos. O esconderijo só vale sob `html.js`; foco por teclado revela na hora; movimento reduzido mostra tudo. A subida usa `translate` para não conflitar com o hover.
 - Ícones de marca da Stack nas cores oficiais; cor com contraste abaixo de 3:1 sobre `--surface` usa `--primary`.
+
+## Redesign editorial — 02/12/2026
+
+Aprovado pelo usuário a partir do mockup v2. Implementado na branch `feat/redesign-editorial`.
+
+### Composição
+`HomeContent`: Hero → Projetos (índice) → Case Alambrado → Sobre → Tecnologias → Além do código → Contato. Ids estáveis: `inicio`, `projetos`, `case`, `sobre`, `stack`, `beyond-the-code`, `contato` (`src/lib/section-links.ts`).
+
+| Arquivo | Papel |
+|---|---|
+| `components/hero/hero.tsx` | Abertura (servidor): nome, texto, ações, fatos. |
+| `components/hero/hero-stage.tsx` | Cliente: decide se carrega o 3D, liga/desliga a cena, legenda. |
+| `components/hero/hero-scene.ts` | Cena three.js sem React: `createHeroScene()` → `setActive`, `setTheme`, `setPinned`, `dispose`. |
+| `components/hero/layers-illustration.tsx` | SVG isométrico estático (fallback e estado inicial). |
+| `components/projects/project-index.tsx` | Filtro por tecnologia e prévia que segue o cursor. |
+| `components/projects/case-study.tsx` | Case preso na tela com etapas guiadas pela rolagem. |
+| `components/scroll-scenes.tsx` | Um rAF por quadro: recuo da abertura, folha com raio, recuo ao sair, progresso. |
+| `components/smooth-scroll.tsx` | Lenis + `scrollToTarget()`/`focusSection()` compartilhados. |
+| `components/command-palette.tsx` | `<dialog>` com `/` ou Ctrl/⌘+K. |
+| `components/section-rail.tsx`, `navbar.tsx` | Leem a seção ativa de `lib/active-section.ts` (uma escuta de rolagem para todos, via `useSyncExternalStore`). |
+| `lib/theme.ts` | Script anterior à pintura, leitura e troca do tema. |
+| `lib/ui-events.ts` | Eventos entre componentes distantes: abrir paleta, aviso, copiar e-mail. |
+
+### Dados
+`Project.kind` (`public`, `internal`, `academic`, `personal`) substitui `isAcademic`; a etiqueta "Pessoal" do Orbit foi aprovada pelo usuário no mockup. `Project.gallery` guarda as capturas do case; rótulos e descrições das etapas ficam no dicionário. `getPortfolio().projectIndex` entrega a ordem do índice. `filterTechnologies` define os chips do filtro. O componente antigo de experiência foi removido; os dados pendentes continuam em `portfolio.ts`.
+
+### Desempenho
+- three.js fica em um pedaço próprio (cerca de 131 KB gzip), importado com `import()` quando a abertura está visível e o navegador ocioso; não entra no HTML inicial.
+- O 3D não carrega com movimento reduzido, economia de dados ou sem WebGL 2. A cena só desenha com a abertura visível, a aba em primeiro plano e antes de ser coberta; pixel ratio limitado a 1,75 e sombra 1024².
+- Efeitos de rolagem leem o layout antes de escrever e animam apenas `transform`/`opacity` (e o raio de uma única seção).
+- Medição local (produção, Chromium headless, 1440 px): CLS 0, LCP ~160 ms, rolagem a 60 fps.
+
+### Testes
+`tests/portfolio.spec.ts` (375/768/1440 px, movimento reduzido) e `tests/motion.spec.ts` (1440 px, animado, WebGL por SwiftShader). Headless, dois processos. 25 testes.

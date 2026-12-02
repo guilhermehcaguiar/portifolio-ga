@@ -1,9 +1,28 @@
 import type { Dictionary } from "@/i18n/dictionary";
-export function getSectionLinks(dict: Dictionary) {
-  return [
-    { key: "projetos", label: dict.nav.projects, href: "#projetos" },
-    { key: "sobre", label: dict.nav.about, href: "#sobre" },
-    { key: "stack", label: dict.nav.stack, href: "#stack" },
-    { key: "contato", label: dict.nav.contact, href: "#contato" },
+
+export interface SectionLink {
+  id: string;
+  label: string;
+  href: `#${string}`;
+  /** Aparece nos links da barra de navegação (os demais ficam no trilho). */
+  inNav: boolean;
+}
+
+/** Ordem das seções da página; ids e âncoras iguais nos dois idiomas. */
+export function getSections(dict: Dictionary): SectionLink[] {
+  const sections: [string, string, boolean][] = [
+    ["inicio", dict.footer.top, false],
+    ["projetos", dict.nav.projects, true],
+    ["case", dict.nav.case, true],
+    ["sobre", dict.nav.about, true],
+    ["stack", dict.nav.stack, true],
+    ["beyond-the-code", dict.beyond.label, false],
+    ["contato", dict.nav.contact, true],
   ];
+  return sections.map(([id, label, inNav]) => ({
+    id,
+    label,
+    href: `#${id}`,
+    inNav,
+  }));
 }

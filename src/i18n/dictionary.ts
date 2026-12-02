@@ -1,6 +1,12 @@
+import type { ProjectKind, ProjectShotKey } from "@/types/portfolio";
+
+/** Título em duas partes: a primeira em peso forte, a segunda em peso leve. */
+export type SplitTitle = readonly [strong: string, light: string];
+
 export interface Dictionary {
   nav: {
     projects: string;
+    case: string;
     about: string;
     stack: string;
     contact: string;
@@ -9,43 +15,69 @@ export interface Dictionary {
     close: string;
     language: string;
     resume: string;
+    palette: string;
+    paletteShort: string;
+    theme: string;
+    sections: string;
   };
   skip: string;
   newTab: string;
   hero: {
     kicker: string;
+    course: string;
     description: string;
     projects: string;
     contact: string;
-    featured: string;
+    stageLabel: string;
+    dragHint: string;
+    layers: readonly [database: string, api: string, ui: string];
+    facts: { live: string; online: string; projects: string; count: string };
   };
   projects: {
-    title: string;
-    lede: string;
-    featured: string;
-    academic: string;
-    others: string;
+    title: SplitTitle;
+    filterLabel: string;
+    filterAll: string;
+    total: string;
+    filtered: string;
+    kinds: Record<ProjectKind, string>;
     website: string;
     repository: string;
-    context: string;
-    contribution: string;
-    result: string;
-    unavailable: string;
-    gallery: string;
-    homeImage: string;
-    catalogImage: string;
-    cartImage: string;
-    enlarge: string;
-    closeImage: string;
-    loadingImage: string;
-    imageError: string;
-    retryImage: string;
-    technologies: string;
   };
-  about: { title: string; focus: string };
-  stack: { title: string; lede: string };
-  beyond: { title: string; lede: string };
-  contact: { title: string; lede: string; email: string; resume: string };
-  footer: { built: string; top: string; label: string };
+  case: {
+    label: string;
+    lead: string;
+    steps: Record<ProjectShotKey, { title: string; text: string }>;
+    website: string;
+    repository: string;
+  };
+  about: { label: string; pull: SplitTitle; focus: string };
+  stack: { label: string; title: SplitTitle };
+  beyond: { label: string; title: SplitTitle };
+  contact: {
+    label: string;
+    title: SplitTitle;
+    copy: string;
+    copyHint: string;
+    copied: string;
+    openMail: string;
+    resume: string;
+  };
+  palette: {
+    label: string;
+    placeholder: string;
+    goTo: string;
+    actions: string;
+    projects: string;
+    copyEmail: string;
+    openGithub: string;
+    openLinkedin: string;
+    toggleTheme: string;
+    switchLanguage: string;
+    empty: string;
+    hintMove: string;
+    hintOpen: string;
+    hintClose: string;
+  };
+  footer: { hint: string; top: string };
   seo: { title: string; description: string };
 }

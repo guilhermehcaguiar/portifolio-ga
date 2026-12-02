@@ -4,9 +4,36 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
-// Same feel as the Atend-Car site: inertial wheel scrolling and eased anchor jumps.
-// Touch and keyboard scrolling stay native; reduced motion turns it off entirely.
+// Rolagem com inércia na roda do mouse e âncoras suaves. Toque e teclado
+// continuam nativos; movimento reduzido desliga tudo.
 const ANCHOR_DURATION = 1.3;
+
+let lenis: Lenis | null = null;
+
+/** Rola até um elemento (respeitando scroll-margin-top) ou até um offset. */
+export function scrollToTarget(target: HTMLElement | number) {
+  const top =
+    typeof target === "number"
+      ? target
+      : target.getBoundingClientRect().top +
+        scrollY -
+        (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+  if (lenis) lenis.scrollTo(Math.max(0, top), { duration: ANCHOR_DURATION });
+  else scrollTo({ top: Math.max(0, top) });
+}
+
+/** Leva o foco ao destino de uma âncora, como a navegação nativa faz. */
+export function focusSection(target: HTMLElement) {
+  if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
+}
+
+export function stopScroll() {
+  lenis?.stop();
+}
+
+export function startScroll() {
+  lenis?.start();
+}
 
 function anchorTarget(link: HTMLAnchorElement) {
   if (link.origin !== location.origin || link.pathname !== location.pathname)
@@ -22,7 +49,6 @@ function anchorTarget(link: HTMLAnchorElement) {
 export default function SmoothScroll() {
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let lenis: Lenis | null = null;
 
     const start = () => {
       if (lenis || motion.matches) return;
@@ -31,7 +57,7 @@ export default function SmoothScroll() {
         smoothWheel: true,
         wheelMultiplier: 0.9,
         autoRaf: true,
-        // The image dialog and the mobile menu scroll on their own.
+        // A paleta e o menu móvel rolam por conta própria.
         prevent: (node) => Boolean(node.closest?.("dialog, #mobile-menu")),
       });
     };
@@ -41,23 +67,19 @@ export default function SmoothScroll() {
     };
 
     const click = (event: MouseEvent) => {
-      if (!lenis || event.defaultPrevented || event.button !== 0) return;
+      if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
       const link = (event.target as Element | null)?.closest?.("a[href*='#']");
-      // The skip link keeps its instant jump for keyboard users.
+      // O skip-link mantém o salto instantâneo para quem usa teclado.
       if (!(link instanceof HTMLAnchorElement) || link.matches(".skip-link"))
         return;
       const target = anchorTarget(link);
       if (!target) return;
       event.preventDefault();
-      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const top = target.getBoundingClientRect().top + scrollY - margin;
-      lenis.scrollTo(Math.max(0, top), { duration: ANCHOR_DURATION });
+      scrollToTarget(target);
       if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      // Native fragment navigation focuses a focusable target; keep that.
-      if (target.hasAttribute("tabindex"))
-        target.focus({ preventScroll: true });
+      focusSection(target);
     };
 
     const change = () => (motion.matches ? stop() : start());

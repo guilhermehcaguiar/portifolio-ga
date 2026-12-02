@@ -86,3 +86,7 @@ A revisão consultou a branch padrão dos oito projetos. Os cartões mostram as 
 | **Orbit** | TypeScript, Next.js, React e Tailwind CSS no app web. NestJS com Fastify, PostgreSQL e Drizzle ORM na API. O monorepo usa npm workspaces e Turborepo. [Web](https://github.com/guilhermehcaguiar/orbit/blob/main/apps/web/package.json) · [API](https://github.com/guilhermehcaguiar/orbit/blob/main/apps/api/package.json) · [Manifesto raiz](https://github.com/guilhermehcaguiar/orbit/blob/main/package.json) |
 
 O endereço público do TransLog foi fornecido pelo autor e respondeu com HTTP 200. O repositório do colaborador também voltou a responder publicamente, e seu README aponta para o mesmo endereço.
+
+## Etiquetas do índice — 02/12/2026
+
+O índice de projetos mostra a natureza de cada projeto pelo campo `kind`: Alambrado é público; AutoShop Payables e AutoFilter Search são internos; Beyond the Prompt, TransLog, VetCare e FORMA Store são acadêmicos; Orbit é pessoal, etiqueta aprovada pelo usuário no mockup. A frase "Depois escolho a tecnologia que resolve." e os títulos "Fora do expediente", "O que uso no dia a dia" e "Índice de projetos" foram escritos no redesign e aprovados pelo usuário junto com o mockup.

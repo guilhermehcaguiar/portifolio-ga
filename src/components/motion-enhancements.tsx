@@ -19,7 +19,7 @@ export default function MotionEnhancements() {
         element.style.setProperty("--d", `${Math.min(index, 6) * 90}ms`);
     }
     const targets = [
-      ...document.querySelectorAll<HTMLElement>("[data-words], [data-fade]"),
+      ...document.querySelectorAll<HTMLElement>("[data-words], [data-fade], [data-draw]"),
     ];
     const show = (element: Element) => element.classList.add("is-in");
     if (reduce || !("IntersectionObserver" in window)) {

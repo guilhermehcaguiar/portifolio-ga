@@ -1,24 +1,41 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
-import { email, person } from "@/data/portfolio";
-import Navbar from "./navbar";
+import {
+  email,
+  getPortfolio,
+  githubProfileUrl,
+  linkedinProfileUrl,
+  person,
+} from "@/data/portfolio";
+import { getResume } from "@/lib/resume";
+import { getSections } from "@/lib/section-links";
+import { themeInitScript } from "@/lib/theme";
+import CommandPalette from "./command-palette";
 import Footer from "./footer";
 import MotionEnhancements from "./motion-enhancements";
+import Navbar from "./navbar";
+import ScrollScenes from "./scroll-scenes";
+import SectionRail from "./section-rail";
 import SmoothScroll from "./smooth-scroll";
-import { getResume } from "@/lib/resume";
+import Toaster from "./toaster";
 import "@/app/globals.css";
-const sans = Geist({
-  variable: "--font-geist-sans",
+
+// Archivo com eixo de largura: expandida nos títulos, normal no texto.
+const display = Archivo({
+  variable: "--font-display",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
-const mono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = Martian_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
+
 export default function PortfolioDocument({
   children,
   locale,
@@ -27,6 +44,15 @@ export default function PortfolioDocument({
   locale: Locale;
 }) {
   const dict = getDictionary(locale);
+  const sections = getSections(dict);
+  const resume = getResume(locale);
+  const projects = getPortfolio(locale).projectIndex.map((project) => ({
+    name: project.name,
+    hint: dict.projects.kinds[project.kind],
+    href: project.isFeatured
+      ? "#case"
+      : (project.deployUrl ?? project.repositoryUrl),
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -38,26 +64,41 @@ export default function PortfolioDocument({
   return (
     <html
       lang={locale}
-      className={`${sans.variable} ${mono.variable} antialiased`}
+      data-theme="light"
+      className={`${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body>
-        {/* Runs before the content is parsed: hides reveal targets only when JS runs. */}
+        {/* Antes do conteúdo: tema salvo e classe js (revelações só com JS). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html: `${themeInitScript};document.documentElement.classList.add('js')`,
           }}
         />
         <a href="#conteudo" className="skip-link">
           {dict.skip}
         </a>
-        <Navbar dict={dict} locale={locale} resume={getResume(locale)} />
+        <Navbar dict={dict} locale={locale} sections={sections} resume={resume} />
+        <SectionRail sections={sections} label={dict.nav.sections} />
         <main id="conteudo" tabIndex={-1}>
           {children}
         </main>
         <Footer dict={dict} />
+        <CommandPalette
+          dict={dict}
+          sections={sections}
+          projects={projects}
+          email={email}
+          links={{
+            github: githubProfileUrl,
+            linkedin: linkedinProfileUrl,
+            otherLanguage: locale === "en" ? "/" : "/en",
+          }}
+        />
+        <Toaster />
         <MotionEnhancements />
         <SmoothScroll />
+        <ScrollScenes />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

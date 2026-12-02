@@ -1,33 +1,60 @@
 # Identidade Visual — GA.
 
+> Redesign editorial aprovado pelo usuário em 02/12/2026 (mockup v2). Substitui a
+> paleta azul-marinho, a Geist e os cards com borda das versões anteriores; o
+> histórico fica no fim do documento.
+
 ## Marca
 - **Nome:** GA.
-- **Acentuação:** O ponto final do monograma deve ser estilizado em azul `#3B82F6`.
-- **Espaçamento:** Always use generous spacing (at least 1.5x line height) for breathability.
+- **Acentuação:** o ponto final do monograma, do nome na abertura e do título do case é azul (`--accent`).
+- **Princípio:** a tipografia carrega o layout. Sem cards, sem gradientes de fundo, sem rótulos ciano espaçados. Blocos separados por linhas finas.
 
-## Paleta de Cores
-| Variável | Hex | Uso |
-|----------|-----|-----|
-| `--background` | `#0B0F14` | Fundo geral |
-| `--surface` | `#111827` | Superfícies cards, sections |
-| `--border` | `#253040` | Bordas divisórias |
-| `--primary` | `#F8FAFC` | Texto principal |
-| `--secondary` | `#A4B1C2` | Texto secundário, metadados |
-| `--accentBlue` | `#3B82F6` | CTAs, links, destaques, ponto da marca |
-| `--accentCyan` | `#22D3EE` | Detalhes menores, hover states |
+## Paleta (tokens em `src/app/globals.css`)
+| Token | Claro (padrão) | Escuro | Uso |
+|---|---|---|---|
+| `--bg` | `#F4F3EF` | `#0F0F0E` | Fundo "papel" |
+| `--paper` | `#FBFAF7` | `#171715` | Paleta, janela do case, teclas |
+| `--ink` | `#121211` | `#ECEBE6` | Texto, botão primário, linhas fortes |
+| `--muted` | `#646360` | `#9A988F` | Texto secundário, rótulos mono |
+| `--line` | `#DCD9D1` | `#2B2A27` | Divisórias e contornos |
+| `--hover` | `#EAE7DF` | `#1E1D1B` | Linha do índice em foco, opção ativa |
+| `--accent` | `#2557E8` | `#6A93FF` | Ponto da marca, filtro ativo, barras de progresso |
+
+O tema claro é o padrão; o escuro fica salvo em `localStorage` (`ga-theme`) e é aplicado antes da primeira pintura.
 
 ## Tipografia
-- **Fonte Sans:** Geist (`--font-geist-sans`) — usados em textos corporais, navbars, hero
-- **Fonte Mono:** Geist Mono (`--font-geist-mono`) — elementos técnicos, rótulos, tags, código
+- **Archivo** (`--font-display`), variável com eixo de largura (`wdth` 62–125):
+  - nome da abertura: peso 850 / 300, largura 125, `clamp(44px, 6.4vw, 94px)`;
+  - títulos de seção: forte 800 + parte leve 300, largura 118, `clamp(38px, 5vw, 72px)`;
+  - texto: largura 100, 17 px, entrelinha 1,55.
+- **Martian Mono** (`--font-mono`), largura 87, 11–12 px: numeração de seções (`01 / Projetos`), rótulos, filtros, etiquetas e dicas.
 
-## Componentes e Diretrizes
-- **Navbar:** Fixada, fundo translúcido com blur moderado, links por âncora, legenda GA. à esquerda
-- **Hero:** Tipografia dinâmica do nome "Guilherme Aguiar", subtítulo profissional, dois CTAs hierarquizados (azul primário, ciano secundário/transparente)
-- **Seções:** Espaçamento generoso entre seções, borders discretos (`1px` em `--border`), cantos levemente arredondados
-- **Responsividade:** Mobile-first, breakpoint em `640px` mínimo para transição de layout
-- **Acessibilidade:** Contraste adequado (background `#0B0F14` sobre texto `#F8FAFC`), foco visível, navegação por teclado preservada
-- **Animações:** Sutis — fade-in com deslocamento curto, entradas de 300–400 ms e interações de 150–250 ms; respeitar movimento reduzido.
-- **Ícones:** Lucide monocromático, consistente peso visual
+## Componentes
+- **Navbar:** fixa, translúcida com blur; links com sublinhado que se desenha; botão de navegação rápida (`/`), PT/EN, tema e menu em tela cheia abaixo de 900 px. Barra de progresso de 1 px na base.
+- **Abertura:** fixa no desktop. Nome em duas linhas, texto e duas ações à esquerda; ilustração 3D de três camadas à direita (banco de dados, API, interface) com legenda; três fatos confirmados na base.
+- **Seções:** grade de 200 px (numeração mono) + conteúdo; respiro de 120 px (88 px no celular).
+- **Índice de projetos:** linhas com número, nome, tipo, tecnologias, etiqueta (`Público`, `Interno`, `Acadêmico`, `Pessoal`) e seta. Filtro por tecnologia em chips; prévia flutuante com captura real ou cartão tipográfico.
+- **Case:** passos numerados com barra de progresso azul e janela de navegador com as capturas.
+- **Botões:** primário em `--ink` (hover em `--accent`), secundário com contorno; raio 6 px; compressão para `scale(.97)` ao pressionar.
+- **Raios:** 6 px (controles), 10 px (janelas), 12 px (paleta); chips em pílula.
+
+## Movimento
+- Entrada única da abertura (nome sobe de uma máscara, demais blocos em sequência curta).
+- Títulos de seção sobem palavra a palavra ao entrar na tela; parágrafos e grupos com fade de 22 px.
+- Abertura recua (escala 0,92 e opacidade) enquanto Projetos desliza por cima com cantos de 28 px que se alinham ao topo; conteúdo de cada seção recua ao sair.
+- Case: a seção fica presa por três telas e a rolagem troca as capturas.
+- Somente `transform`, `opacity` e uma variável de raio são animados na rolagem.
+- `prefers-reduced-motion`: sem 3D (ilustração SVG estática), sem Lenis, sem animações nem transições.
+
+## Acessibilidade
+- Contraste AA nos dois temas; foco visível em `--accent`; skip-link; um `h1`.
+- Alvos de toque de 40–46 px nos controles e 44 px nos links do contato e rodapé.
+- A paleta usa `<dialog>` nativo com combobox e `aria-activedescendant`.
+
+---
+
+## Histórico das versões anteriores
+
 ## Revisão de UI/UX — 26/10/2026
 
 - Preservada a marca GA., fundo escuro, Geist e acentos azul/ciano.
