@@ -26,6 +26,18 @@ export type ProjectKey =
   | "forma-store"
   | "orbit";
 
+// Natureza do projeto, exibida como etiqueta no índice. Explícita nos dados
+// (nunca inferida pela descrição): público, interno, acadêmico ou pessoal.
+export type ProjectKind = "public" | "internal" | "academic" | "personal";
+
+// Etapa da galeria do case; o rótulo e a descrição vêm do dicionário.
+export type ProjectShotKey = "home" | "catalog" | "cart";
+
+export interface ProjectShot {
+  key: ProjectShotKey;
+  src: string;
+}
+
 export interface Project {
   key: ProjectKey;
   name: string;
@@ -33,7 +45,7 @@ export interface Project {
   description: string | null;
   technologies: string[];
   isFeatured?: boolean;
-  isAcademic: boolean; // projeto acadêmico → exibe tag discreta "Acadêmico" (não inferir por type/descrição)
+  kind: ProjectKind;
   deployUrl: string | null; // site público ativo — destino principal do card (A5)
   repositoryUrl: string | null; // repositório GitHub verificado
   context?: string;
@@ -41,6 +53,7 @@ export interface Project {
   result?: string;
   image?: string;
   imageAlt?: string;
+  gallery?: ProjectShot[];
 }
 
 export interface ProjectsData {

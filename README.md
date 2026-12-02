@@ -4,17 +4,18 @@ Portfólio pessoal de desenvolvimento de software, disponível em português (`/
 
 ## Funcionalidades
 
-- Projetos com contexto, participação e resultados qualitativos confirmados.
-- Alambrado em destaque, com site, repositório e galeria de capturas reais.
-- Galeria com transição entre imagens e ampliação acessível por teclado.
-- Navegação responsiva com indicação da seção atual e seleção de idioma.
-- Animações discretas e suporte a `prefers-reduced-motion`.
+- Abertura com ilustração 3D interativa (banco de dados, API e interface) em three.js, carregada sob demanda, com versão estática em SVG.
+- Índice de projetos com filtro por tecnologia e prévia que acompanha o cursor.
+- Case do Alambrado guiado pela rolagem, com capturas reais do site publicado.
+- Transições entre seções: a abertura fica fixa e a seção seguinte desliza por cima; trilho lateral de seções e barra de progresso.
+- Navegação rápida com `/` ou Ctrl/⌘+K, tema claro/escuro persistente e e-mail que copia com um clique.
+- Navegação responsiva com indicação da seção atual e seleção de idioma; suporte completo a `prefers-reduced-motion`.
 - Contato por e-mail, GitHub e LinkedIn; download de currículo por idioma quando o PDF estiver disponível.
 - Metadata traduzida, imagem social e configuração de URLs de produção via `SITE_URL`.
 
 ## Tecnologias
 
-Next.js App Router, React, TypeScript, Tailwind CSS, Geist e Simple Icons. Testes de navegador com Playwright. As animações usam CSS e Web Animations API, sem biblioteca adicional.
+Next.js App Router, React, TypeScript, CSS com tokens (sem framework de utilitários), Archivo e Martian Mono via `next/font`, three.js para a cena 3D e Lenis para a rolagem suave. Testes de navegador com Playwright.
 
 As dependências estão em [package.json](package.json) e as versões resolvidas em [package-lock.json](package-lock.json). Use npm e mantenha o lockfile versionado.
 
@@ -29,7 +30,7 @@ npm run dev
 
 O endereço padrão é http://localhost:3000. Se a porta estiver ocupada, consulte a URL exibida no terminal. A prévia usada durante o desenvolvimento pode estar em outra porta.
 
-O projeto carrega Geist com `next/font`; a primeira compilação precisa acessar o provedor das fontes.
+O projeto carrega Archivo e Martian Mono com `next/font`; a primeira compilação precisa acessar o provedor das fontes. Em produção, as fontes são servidas pelo próprio site.
 
 ## Variáveis de ambiente
 
@@ -57,10 +58,10 @@ Os currículos destinados ao site podem ser versionados. Tudo em `public/` fica 
 | Local                   | Responsabilidade                                                     |
 | ----------------------- | -------------------------------------------------------------------- |
 | `src/app/`              | Rotas, layouts raiz de PT/EN, estilos, favicon, robots e sitemap.    |
-| `src/components/`       | Composição compartilhada, seções, menu, galeria e efeitos.           |
+| `src/components/`       | Seções, navbar, paleta, efeitos de rolagem; `hero/` e `projects/`.   |
 | `src/data/portfolio.ts` | Dados pessoais, projetos, tecnologias, URLs e traduções do conteúdo. |
 | `src/i18n/`             | Textos da interface e contrato de tradução.                          |
-| `src/lib/`              | Metadata, navegação e detecção dos currículos.                       |
+| `src/lib/`              | Metadata, seções, seção ativa, tema, eventos de interface, currículo. |
 | `public/`               | Capturas dos projetos, imagem social e PDFs públicos.                |
 | `tests/`                | Testes de navegador.                                                 |
 | `scripts/`              | Geração da imagem social.                                            |
@@ -83,7 +84,7 @@ Execute o build antes dos testes de navegador. Ele também gera os tipos de rota
 
 Playwright usa o build de produção na porta `3091`. A configuração local reaproveita um servidor existente nessa porta; antes de testar alterações, encerre a prévia antiga ou reinicie-a com o build atualizado.
 
-A suíte cobre PT/EN em 320, 375, 768, 1024 e 1440 px: estrutura, projetos, âncoras, teclado, galeria, carregamento de imagens, cliques rápidos, modal/foco, navegação ativa e movimento reduzido. Consulte [a verificação registrada](docs/verificacao-2026-10-26.md) para resultados e limitações, incluindo as medições locais de desempenho.
+A suíte roda sempre em modo headless, com no máximo dois processos, para não travar a máquina. Os testes funcionais cobrem PT/EN em 375, 768 e 1440 px com movimento reduzido: estrutura, destinos reais, filtro, menu móvel, idioma, paleta de comandos, cópia do e-mail, tema persistente e versão estática da abertura. Um teste separado (`tests/motion.spec.ts`, só em 1440 px) valida o 3D, o recuo da abertura, o case guiado pela rolagem e a navegação ativa.
 
 ## Pasta `.github`
 

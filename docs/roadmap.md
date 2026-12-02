@@ -130,3 +130,12 @@ Aplicadas sobre a interface renovada (commits de 25/11): rolagem suave e revela�
 ### Revisão de design com as três skills — 30/11/2026
 
 Autorizada pelo usuário sobre a interface renovada: tracking dos títulos, Hero em tela cheia, escala de raios, listas de tecnologias compactas, layout do TransLog, seletor de idioma e remoção de travessões em rótulos acessíveis. Lint, build e 50 testes aprovados; copy-lint 0 FAIL e 1 WARN. Sem commit.
+
+### Redesign editorial — 02/12/2026
+
+Usuário aprovou o mockup v2 e autorizou a implementação como versão atual do portfólio: fontes Archivo e Martian Mono, paleta clara tipo papel com tema escuro opcional, abertura com 3D interativo, índice de projetos com filtro, case guiado pela rolagem, transições entre seções, paleta de comandos e cópia do e-mail. Tailwind CSS e Simple Icons removidos; three.js adicionado. Lint, typecheck, build e 25 testes aprovados; `npm audit` sem vulnerabilidades. Implementado na branch `feat/redesign-editorial`, sem commit nem push (responsabilidade do usuário). A publicação acontece quando a branch for integrada à `main`.
+
+Pendências:
+1. Regenerar `public/og.png` com a nova identidade (ainda usa a paleta escura antiga).
+2. Medir Lighthouse em produção após a publicação.
+3. Validar com leitor de tela e em Safari/Firefox, além do Chromium.
