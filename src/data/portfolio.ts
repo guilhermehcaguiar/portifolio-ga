@@ -126,6 +126,7 @@ export const projects: ProjectsData = {
         "PostgreSQL",
       ],
       // Uso operacional confirmado pelo usuário; URL de acesso público não fornecida.
+      inUse: true,
       deployUrl: null,
       kind: "internal",
       repositoryUrl: "https://github.com/guilhermehcaguiar/AutoShop-Payables",
@@ -154,12 +155,19 @@ export const projects: ProjectsData = {
       type: "Plataforma educacional sobre IA",
       description:
         "Projeto de extensão da Uninassau para ensinar estudantes do ensino médio a usar inteligência artificial com responsabilidade. Reúne uma oficina, uma trilha de estudos, um laboratório e um quiz.",
-      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lucide"],
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Lucide",
+      ],
       deployUrl: "https://beyondtheprompt-ia.vercel.app/",
       kind: "academic",
       repositoryUrl: "https://github.com/guilhermehcaguiar/beyondtheprompt",
       image: "/projetos/beyond-the-prompt.webp",
-      imageAlt: "Arte do Beyond the Prompt com um diagrama de rede neural e referência à trilha, ao laboratório e ao quiz.",
+      imageAlt:
+        "Arte do Beyond the Prompt com um diagrama de rede neural e referência à trilha, ao laboratório e ao quiz.",
     },
     {
       key: "translog",

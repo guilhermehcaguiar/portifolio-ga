@@ -139,3 +139,22 @@ Pendências:
 1. Regenerar `public/og.png` com a nova identidade (ainda usa a paleta escura antiga).
 2. Medir Lighthouse em produção após a publicação.
 3. Validar com leitor de tela e em Safari/Firefox, além do Chromium.
+
+### Melhorias da auditoria — 02/12/2026
+
+Auditoria do site publicado com taste-skill, ui-ux-pro-max:brand e ui-ux-pro-max:design. O usuário aprovou os 12 itens do relatório. Implementado na branch `fix/melhorias-auditoria`:
+
+1. Menu do celular: painel fora da navbar (o `backdrop-filter` não vira mais o bloco de contenção do painel fixo no Safari), rolagem do fundo travada, `inert` no conteúdo de trás, entrada e saída com transição e lupa no lugar da tecla "/" no toque.
+2. Favicon e `og.png` na identidade editorial; a imagem social agora é gerada a partir de HTML pelo Playwright (`scripts/generate-social-image.mjs`).
+3. Etiqueta "Público" com `#157347` (5,29:1).
+4. Alvos de toque de 44 px no celular; abaixo de 380 px, a busca rápida sai da barra.
+5. Tema segue o sistema quando não há escolha salva; a cor da barra do navegador acompanha o tema aplicado.
+6. Fade removido dos blocos; revelação só nos títulos e na linha do índice.
+7. Sobre ocupa uma tela a partir de 600 px; Contato e rodapé formam a tela final; índice compacto no celular.
+8. Miniaturas reais (Alambrado e Beyond the Prompt) no índice do celular. Novas capturas de outros projetos continuam dependendo de autorização.
+9. Dica de teclado escondida no toque; rodapé com dois itens no tablet e no celular.
+10. Numeração removida de "Além do código" e do foco de estudo.
+11. Palco 3D com 270 px no celular.
+12. Lighthouse mobile no build local de produção: desempenho 97, acessibilidade 100, boas práticas 100, SEO 100 (LCP 2,4 s, TBT 80 ms, CLS 0). Nomes acessíveis do seletor de idioma e do e-mail alinhados ao texto visível. A medição no domínio publicado e o teste em Safari real continuam pendentes.
+
+Lint, typecheck, build e 37 testes aprovados.

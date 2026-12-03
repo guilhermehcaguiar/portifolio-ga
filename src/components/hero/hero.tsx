@@ -1,44 +1,50 @@
 import type { Dictionary } from "@/i18n/dictionary";
+import type { SectionLink } from "@/lib/section-links";
 import type { Project } from "@/types/portfolio";
 import { format } from "@/lib/format";
 import HeroStage from "./hero-stage";
+import styles from "./hero.module.css";
 
 interface HeroProps {
+  section: SectionLink;
   dict: Dictionary;
   name: { first: string; last: string };
   featured?: Project;
   inUse?: Project;
   projectCount: number;
-  sqlTable: string;
 }
 
 const hostOf = (url: string | null | undefined) =>
   url ? new URL(url).host : null;
 
 export default function Hero({
+  section,
   dict,
   name,
   featured,
   inUse,
   projectCount,
-  sqlTable,
 }: HeroProps) {
   const { hero } = dict;
   const online = hostOf(featured?.deployUrl);
   return (
-    <section id="inicio" className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-content" data-hero-content>
-        <div className="hero-top enter">
-          <span className="hero-status mono">
-            <span className="pulse" aria-hidden="true" />
+    <section
+      id={section.id}
+      className={styles.hero}
+      aria-labelledby={section.titleId}
+    >
+      <div className={`wrap ${styles.heroContent}`} data-hero-content>
+        <div className={`${styles.heroTop} ${styles.enter}`}>
+          <span className={`${styles.heroStatus} mono`}>
+            <span className={styles.pulse} aria-hidden="true" />
             {hero.kicker}
           </span>
           <span className="mono muted">{hero.course}</span>
         </div>
 
-        <div className="hero-main">
+        <div className={styles.heroMain}>
           <div>
-            <h1 id="hero-title" className="hero-name">
+            <h1 id={section.titleId} className={styles.heroName}>
               <span>
                 <i>{name.first}</i>
               </span>{" "}
@@ -51,17 +57,27 @@ export default function Hero({
                 </i>
               </span>
             </h1>
-            <p className="hero-lead enter enter-1">{hero.description}</p>
-            <div className="actions enter enter-2">
+            <p
+              className={`${styles.heroLead} ${styles.enter} ${styles.enter1}`}
+            >
+              {hero.description}
+            </p>
+            <div className={`actions ${styles.enter} ${styles.enter2}`}>
               <a className="btn btn-primary" href="#projetos">
-                {hero.projects} <span className="arrow" aria-hidden="true">↘</span>
+                {hero.projects}{" "}
+                <span className="arrow" aria-hidden="true">
+                  ↘
+                </span>
               </a>
               <a className="btn btn-ghost" href="#contato">
-                {hero.contact} <span className="arrow" aria-hidden="true">↗</span>
+                {hero.contact}{" "}
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             </div>
           </div>
-          <div className="enter enter-3">
+          <div className={`${styles.enter} ${styles.enter3}`}>
             <HeroStage
               label={hero.stageLabel}
               dragHint={hero.dragHint}
@@ -70,14 +86,14 @@ export default function Hero({
                 database: hero.layers[0],
                 api: hero.layers[1],
                 ui: hero.layers[2],
-                table: sqlTable,
+                table: hero.sqlTable,
                 rows: format(hero.facts.count, { n: projectCount }),
               }}
             />
           </div>
         </div>
 
-        <dl className="hero-facts enter enter-3">
+        <dl className={`${styles.heroFacts} ${styles.enter} ${styles.enter3}`}>
           {inUse && (
             <div>
               <dt>{hero.facts.live}</dt>

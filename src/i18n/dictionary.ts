@@ -29,6 +29,8 @@ export interface Dictionary {
     projects: string;
     contact: string;
     stageLabel: string;
+    /** Nome da tabela na consulta SQL desenhada na camada de banco de dados. */
+    sqlTable: string;
     dragHint: string;
     layers: readonly [database: string, api: string, ui: string];
     facts: { live: string; online: string; projects: string; count: string };
@@ -44,19 +46,16 @@ export interface Dictionary {
     repository: string;
   };
   case: {
-    label: string;
     lead: string;
     steps: Record<ProjectShotKey, { title: string; text: string }>;
     website: string;
     repository: string;
   };
-  about: { label: string; pull: SplitTitle; focus: string };
-  stack: { label: string; title: SplitTitle };
+  about: { pull: SplitTitle; focus: string };
+  stack: { title: SplitTitle };
   beyond: { label: string; title: SplitTitle };
   contact: {
-    label: string;
     title: SplitTitle;
-    copy: string;
     copyHint: string;
     copied: string;
     openMail: string;

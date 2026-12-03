@@ -1,0 +1,283 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-height);
+}
+
+.navProgress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 112;
+}
+
+.navLinks {
+  display: flex;
+  gap: 28px;
+}
+
+.navLinks a {
+  position: relative;
+  padding-block: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color var(--duration-fast);
+}
+
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.navLinks a:hover,
+.navLinks a[aria-current] {
+  color: var(--ink);
+}
+
+.navLinks a:hover::after,
+.navLinks a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.navTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool,
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono-face);
+  font-size: 11px;
+  color: var(--muted);
+  transition:
+    border-color var(--duration-fast),
+    color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Resposta ao toque/clique nos controles da navbar. */
+.tool:active,
+.lang a:active {
+  transform: scale(0.97);
+}
+
+.tool:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.toolSearch {
+  display: none;
+}
+
+.tool kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-family: inherit;
+}
+
+.toolIcon {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  color: var(--ink);
+}
+
+.lang {
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.lang a,
+.lang [aria-current] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 100%;
+}
+
+.lang [aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.lang a:hover {
+  color: var(--ink);
+}
+
+.navToggle {
+  display: none;
+}
+
+.navToggleLines,
+.navToggleLines::before {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.navToggleLines {
+  position: relative;
+  transform: translateY(-3px);
+}
+
+.navToggleLines::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+}
+
+.navToggle[aria-expanded="true"] .navToggleLines {
+  transform: translateY(0) rotate(45deg);
+}
+
+.navToggle[aria-expanded="true"] .navToggleLines::before {
+  transform: translateY(-6px) rotate(-90deg);
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  z-index: 29;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    translate var(--duration-base) var(--ease-out),
+    display var(--duration-base) allow-discrete;
+}
+
+.mobileMenu[hidden] {
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+@starting-style {
+  .mobileMenu {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.mobileMenu nav {
+  display: grid;
+}
+
+.mobileMenu a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 32px;
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.025em;
+}
+
+.mobileMenu a[aria-current] {
+  color: var(--accent);
+}
+
+@media (max-width: 899px) {
+  .navLinks,
+  .toolPalette .toolLabel,
+  .toolResume {
+    display: none;
+  }
+
+  .navToggle {
+    display: inline-flex;
+  }
+
+  .navTools {
+    gap: 6px;
+  }
+
+  .tool,
+  .lang {
+    height: 44px;
+  }
+
+  .toolIcon,
+  .toolPalette {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .toolPalette kbd {
+    display: none;
+  }
+
+  .toolSearch {
+    display: block;
+  }
+
+  .lang {
+    padding: 0;
+  }
+
+  .lang a,
+  .lang [aria-current] {
+    min-width: 44px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 379px) {
+  .toolPalette {
+    display: none;
+  }
+}

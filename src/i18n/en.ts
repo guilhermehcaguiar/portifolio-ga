@@ -29,6 +29,7 @@ export const en: Dictionary = {
     stageLabel:
       "3D illustration of three stacked layers: database, API and interface",
     dragHint: "Drag to rotate",
+    sqlTable: "projects",
     layers: ["Database", "API", "Interface"],
     facts: {
       live: "In use",
@@ -53,7 +54,6 @@ export const en: Dictionary = {
     repository: "View code",
   },
   case: {
-    label: "Case study",
     lead: "A football jersey e-commerce site. I planned, built and shipped it on my own, from organizing the pages to deploying on Vercel.",
     steps: {
       home: {
@@ -73,16 +73,16 @@ export const en: Dictionary = {
     repository: "View code",
   },
   about: {
-    label: "About",
-    pull: ["I start with the problem.", "Then I pick the technology that solves it."],
+    pull: [
+      "I start with the problem.",
+      "Then I pick the technology that solves it.",
+    ],
     focus: "What I’m focusing on",
   },
-  stack: { label: "Stack", title: ["What I use", "day to day"] },
+  stack: { title: ["What I use", "day to day"] },
   beyond: { label: "Beyond the code", title: ["Outside", "working hours"] },
   contact: {
-    label: "Contact",
     title: ["Let’s", "talk?"],
-    copy: "Copy email",
     copyHint: "click to copy",
     copied: "Email copied",
     openMail: "Open in your email app",

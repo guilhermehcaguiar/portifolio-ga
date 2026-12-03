@@ -29,6 +29,7 @@ export const ptBR: Dictionary = {
     stageLabel:
       "Ilustração 3D de três camadas empilhadas: banco de dados, API e interface",
     dragHint: "Arraste para girar",
+    sqlTable: "projetos",
     layers: ["Banco de dados", "API", "Interface"],
     facts: {
       live: "Em operação",
@@ -53,7 +54,6 @@ export const ptBR: Dictionary = {
     repository: "Ver código",
   },
   case: {
-    label: "Case",
     lead: "E-commerce de camisas de futebol. Planejei, desenvolvi e publiquei o site sozinho, da organização das páginas ao deploy na Vercel.",
     steps: {
       home: {
@@ -73,16 +73,13 @@ export const ptBR: Dictionary = {
     repository: "Ver código",
   },
   about: {
-    label: "Sobre",
     pull: ["Começo pelo problema.", "Depois escolho a tecnologia que resolve."],
     focus: "Meu foco de estudo",
   },
-  stack: { label: "Tecnologias", title: ["O que uso", "no dia a dia"] },
+  stack: { title: ["O que uso", "no dia a dia"] },
   beyond: { label: "Além do código", title: ["Fora do", "expediente"] },
   contact: {
-    label: "Contato",
     title: ["Vamos", "conversar?"],
-    copy: "Copiar e-mail",
     copyHint: "clique para copiar",
     copied: "E-mail copiado",
     openMail: "Abrir no app de e-mail",

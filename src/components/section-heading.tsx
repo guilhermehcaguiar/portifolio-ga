@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { SplitTitle } from "@/i18n/dictionary";
+import type { SectionLink } from "@/lib/section-links";
 
 /**
  * Palavras que sobem de uma máscara ao entrar na tela. A divisão acontece no
@@ -53,27 +54,30 @@ export function SplitHeading({
   );
 }
 
+/** Numeração e rótulo da seção ("03 / Sobre"), decorativos para leitores de tela. */
+export function SectionIndex({ section }: { section: SectionLink }) {
+  return (
+    <p className="section-index mono" aria-hidden="true">
+      {section.number} / {section.label}
+    </p>
+  );
+}
+
 interface SectionHeadingProps {
-  id: string;
-  index: number;
-  label: string;
+  section: SectionLink;
   title: SplitTitle | readonly [string];
   suffix?: ReactNode;
 }
 
 export default function SectionHeading({
-  id,
-  index,
-  label,
+  section,
   title,
   suffix,
 }: SectionHeadingProps) {
   return (
     <div className="section-head">
-      <p className="section-index mono" aria-hidden="true">
-        {String(index).padStart(2, "0")} / {label}
-      </p>
-      <SplitHeading id={`${id}-title`} title={title} suffix={suffix} />
+      <SectionIndex section={section} />
+      <SplitHeading id={section.titleId} title={title} suffix={suffix} />
     </div>
   );
 }

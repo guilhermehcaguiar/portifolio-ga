@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { scrollToTarget } from "@/components/smooth-scroll";
+import { onScrollFrame } from "@/lib/scroll-frame";
+import { pinnedProgress, stepsFor } from "@/lib/scroll-progress";
+import styles from "./case.module.css";
 
 export interface CaseStep {
   key: string;
@@ -43,33 +46,21 @@ export default function CaseStudy({
     const story = section.current?.closest("section");
     if (!story) return;
     const pinned = matchMedia(PINNED);
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!pinned.matches) return;
-      const rect = story.getBoundingClientRect();
-      const length = rect.height - innerHeight;
-      const progress = Math.min(1, Math.max(0, -rect.top / length));
-      const scaled = progress * steps.length;
-      setCurrent(Math.min(steps.length - 1, Math.floor(scaled)));
-      fills.current.forEach((fill, i) =>
-        fill?.style.setProperty(
-          "transform",
-          `scaleX(${Math.min(1, Math.max(0, scaled - i))})`,
-        ),
-      );
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-    };
+    return onScrollFrame(
+      ({ viewport }) => {
+        if (!pinned.matches) return null;
+        const rect = story.getBoundingClientRect();
+        return pinnedProgress(rect.top, rect.height, viewport);
+      },
+      (progress) => {
+        if (progress === null) return;
+        const { current, fills: amounts } = stepsFor(progress, steps.length);
+        setCurrent(current);
+        fills.current.forEach((fill, i) =>
+          fill?.style.setProperty("transform", `scaleX(${amounts[i]})`),
+        );
+      },
+    );
   }, [steps.length]);
 
   const select = (index: number) => {
@@ -83,13 +74,13 @@ export default function CaseStudy({
   };
 
   return (
-    <div ref={section} className="case-pin">
+    <div ref={section} className={styles.casePin}>
       <div className="wrap" data-leave>
         {heading}
-        <div className="case-grid">
+        <div className={styles.caseGrid}>
           <div>
             {intro}
-            <ol className="case-steps">
+            <ol className={styles.caseSteps}>
               {steps.map((step, i) => (
                 <li key={step.key} data-active={i === current || undefined}>
                   <button
@@ -97,11 +88,13 @@ export default function CaseStudy({
                     aria-current={i === current ? "step" : undefined}
                     onClick={() => select(i)}
                   >
-                    <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mono">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <b>{step.title}</b>
-                    <span className="case-step-text">{step.text}</span>
+                    <span className={styles.caseStepText}>{step.text}</span>
                     <span
-                      className="case-step-fill"
+                      className={styles.caseStepFill}
                       ref={(node) => {
                         fills.current[i] = node;
                       }}
@@ -114,14 +107,14 @@ export default function CaseStudy({
             {actions}
           </div>
           <div>
-            <figure className="browser">
-              <div className="browser-bar" aria-hidden="true">
+            <figure className={styles.browser}>
+              <div className={styles.browserBar} aria-hidden="true">
                 <i />
                 <i />
                 <i />
                 <span className="mono muted">{new URL(url).host}</span>
               </div>
-              <div className="browser-view">
+              <div className={styles.browserView}>
                 {steps.map((step, i) => (
                   <Image
                     key={step.key}
@@ -129,14 +122,14 @@ export default function CaseStudy({
                     alt={step.alt}
                     fill
                     sizes="(min-width: 900px) 58vw, 100vw"
-                    className="browser-shot"
+                    className={styles.browserShot}
                     data-active={i === current || undefined}
                     aria-hidden={i !== current}
                   />
                 ))}
               </div>
             </figure>
-            <p className="browser-meta mono muted">
+            <p className={`${styles.browserMeta} mono muted`}>
               <span>{stack}</span>
               <span aria-hidden="true">
                 {String(current + 1).padStart(2, "0")} /{" "}

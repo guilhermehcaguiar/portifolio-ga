@@ -1,0 +1,37 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.siteFooter {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  padding-bottom: 28px;
+}
+
+.siteFooterRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 20px;
+  /* Linha só na largura do conteúdo, sem o recuo lateral do .wrap. */
+  background: linear-gradient(var(--line), var(--line)) content-box top / 100%
+    1px no-repeat;
+}
+
+.siteFooter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.siteFooter a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 899px) {
+  .siteFooterHint {
+    display: none;
+  }
+}

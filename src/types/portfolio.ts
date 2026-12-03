@@ -45,6 +45,8 @@ export interface Project {
   description: string | null;
   technologies: string[];
   isFeatured?: boolean;
+  /** Em uso real na operação (fato confirmado); aparece nos fatos da abertura. */
+  inUse?: boolean;
   kind: ProjectKind;
   deployUrl: string | null; // site público ativo — destino principal do card (A5)
   repositoryUrl: string | null; // repositório GitHub verificado

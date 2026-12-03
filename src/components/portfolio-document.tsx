@@ -9,6 +9,7 @@ import {
   linkedinProfileUrl,
   person,
 } from "@/data/portfolio";
+import { toProjectEntries } from "@/lib/projects";
 import { getResume } from "@/lib/resume";
 import { getSections } from "@/lib/section-links";
 import { themeInitScript } from "@/lib/theme";
@@ -46,13 +47,10 @@ export default function PortfolioDocument({
   const dict = getDictionary(locale);
   const sections = getSections(dict);
   const resume = getResume(locale);
-  const projects = getPortfolio(locale).projectIndex.map((project) => ({
-    name: project.name,
-    hint: dict.projects.kinds[project.kind],
-    href: project.isFeatured
-      ? "#case"
-      : (project.deployUrl ?? project.repositoryUrl),
-  }));
+  const projects = toProjectEntries(
+    getPortfolio(locale).projectIndex,
+    dict.projects.kinds,
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -78,7 +76,12 @@ export default function PortfolioDocument({
         <a href="#conteudo" className="skip-link">
           {dict.skip}
         </a>
-        <Navbar dict={dict} locale={locale} sections={sections} resume={resume} />
+        <Navbar
+          dict={dict}
+          locale={locale}
+          sections={sections}
+          resume={resume}
+        />
         <SectionRail sections={sections} label={dict.nav.sections} />
         <main id="conteudo" tabIndex={-1}>
           {children}

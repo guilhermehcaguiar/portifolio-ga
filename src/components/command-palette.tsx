@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionary";
+import type { ProjectEntry } from "@/lib/projects";
 import type { SectionLink } from "@/lib/section-links";
 import { toggleTheme } from "@/lib/theme";
 import { copyEmail, onOpenPalette } from "@/lib/ui-events";
@@ -11,17 +12,12 @@ import {
   startScroll,
   stopScroll,
 } from "./smooth-scroll";
-
-export interface PaletteProject {
-  name: string;
-  hint: string;
-  href: string | null;
-}
+import styles from "./command-palette.module.css";
 
 interface CommandPaletteProps {
   dict: Dictionary;
   sections: SectionLink[];
-  projects: PaletteProject[];
+  projects: ProjectEntry[];
   email: string;
   links: { github: string; linkedin: string; otherLanguage: string };
 }
@@ -113,11 +109,11 @@ export default function CommandPalette({
         .map((project) => ({
           group: palette.projects,
           label: project.name,
-          hint: project.hint,
+          hint: project.kindLabel,
           run: () =>
-            project.href!.startsWith("#")
-              ? goTo(project.href!)
-              : openExternal(project.href!),
+            project.external
+              ? openExternal(project.href!)
+              : goTo(project.href!),
         })),
     ],
     [sections, projects, email, links, palette, dict.contact.copied],
@@ -180,15 +176,15 @@ export default function CommandPalette({
   return (
     <dialog
       ref={dialog}
-      className="palette"
+      className={styles.palette}
       aria-label={palette.label}
       onClose={startScroll}
       onClick={(event) => event.target === dialog.current && close()}
     >
-      <div className="palette-box">
+      <div className={styles.paletteBox}>
         <input
           ref={input}
-          className="palette-input"
+          className={styles.paletteInput}
           type="text"
           role="combobox"
           aria-expanded="true"
@@ -207,9 +203,9 @@ export default function CommandPalette({
           }}
           onKeyDown={onInputKey}
         />
-        <ul id={listId} role="listbox" className="palette-list">
+        <ul id={listId} role="listbox" className={styles.paletteList}>
           {results.length === 0 && (
-            <li className="palette-group" role="presentation">
+            <li className={styles.paletteGroup} role="presentation">
               {palette.empty}
             </li>
           )}
@@ -220,7 +216,7 @@ export default function CommandPalette({
               header && (
                 <li
                   key={`group-${header}`}
-                  className="palette-group mono"
+                  className={`${styles.paletteGroup} mono`}
                   role="presentation"
                 >
                   {header}
@@ -231,7 +227,7 @@ export default function CommandPalette({
                 id={`${listId}-${index}`}
                 role="option"
                 aria-selected={index === active}
-                className="palette-option"
+                className={styles.paletteOption}
                 onPointerMove={() => index !== active && setSelected(index)}
                 onClick={() => run(command)}
               >
@@ -241,7 +237,7 @@ export default function CommandPalette({
             ];
           })}
         </ul>
-        <p className="palette-hints mono muted" aria-hidden="true">
+        <p className={`${styles.paletteHints} mono muted`} aria-hidden="true">
           <span>{palette.hintMove}</span>
           <span>{palette.hintOpen}</span>
           <span>{palette.hintClose}</span>

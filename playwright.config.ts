@@ -7,6 +7,8 @@ const WIDTHS = [375, 768, 1440];
 
 export default defineConfig({
   testDir: "./tests",
+  // Testes de navegador; os de unidade (tests/unit, *.test.ts) rodam no Vitest.
+  testMatch: "**/*.spec.ts",
   fullyParallel: true,
   workers: 2,
   timeout: 30_000,

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { onScrollFrame } from "@/lib/scroll-frame";
+import { heroProgress } from "@/lib/scroll-progress";
 import { readTheme } from "@/lib/theme";
 import type { HeroScene, HeroSceneLabels } from "./hero-scene";
 import LayersIllustration from "./layers-illustration";
+import styles from "./hero-stage.module.css";
 
 interface HeroStageProps {
   label: string;
@@ -17,9 +20,11 @@ type Status = "static" | "loading" | "ready";
 
 function canRender3d() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const connection = (navigator as Navigator & {
-    connection?: { saveData?: boolean };
-  }).connection;
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }
+  ).connection;
   if (connection?.saveData) return false;
   try {
     return Boolean(document.createElement("canvas").getContext("webgl2"));
@@ -65,12 +70,14 @@ export default function HeroStage({
     let disposed = false;
     let visible = false;
     let cancelIdle: (() => void) | undefined;
-    const heroProgress = () => Math.min(1, Math.max(0, scrollY / innerHeight));
+    // Progresso da abertura, atualizado pelo quadro de rolagem compartilhado.
+    let progress = heroProgress(scrollY, innerHeight);
 
-    // A cena só desenha com a abertura visível e a aba em primeiro plano.
+    // A cena só desenha com a abertura visível, a aba em primeiro plano e
+    // antes de ser coberta pela seção seguinte.
     const sync = () =>
       scene.current?.setActive(
-        visible && document.visibilityState === "visible" && heroProgress() < 1,
+        visible && document.visibilityState === "visible" && progress < 1,
       );
 
     const load = async () => {
@@ -89,7 +96,7 @@ export default function HeroStage({
         fonts: { display, mono },
         theme: readTheme(),
         reducedMotion: false,
-        scrollProgress: heroProgress,
+        scrollProgress: () => progress,
         onHighlight: setHighlight,
       });
       setStatus("ready");
@@ -99,7 +106,9 @@ export default function HeroStage({
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && !scene.current && !cancelIdle)
-        cancelIdle = whenIdle(() => void load().catch(() => setStatus("static")));
+        cancelIdle = whenIdle(
+          () => void load().catch(() => setStatus("static")),
+        );
       sync();
     });
     observer.observe(root);
@@ -112,24 +121,21 @@ export default function HeroStage({
       attributeFilter: ["data-theme"],
     });
 
-    let frame = 0;
-    const onScroll = () => {
-      if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          sync();
-        });
-    };
-    addEventListener("scroll", onScroll, { passive: true });
+    const stopScroll = onScrollFrame(
+      ({ scrollY, viewport }) => heroProgress(scrollY, viewport),
+      (next) => {
+        progress = next;
+        sync();
+      },
+    );
     document.addEventListener("visibilitychange", sync);
 
     return () => {
       disposed = true;
       cancelIdle?.();
-      cancelAnimationFrame(frame);
+      stopScroll();
       observer.disconnect();
       themeObserver.disconnect();
-      removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", sync);
       scene.current?.dispose();
       scene.current = null;
@@ -144,24 +150,25 @@ export default function HeroStage({
   return (
     <div
       ref={stage}
-      className="hero-stage"
+      className={styles.heroStage}
+      data-hero-stage
       data-status={status}
       data-highlight={highlight}
       role="img"
       aria-label={label}
     >
       <LayersIllustration />
-      <div ref={canvasHost} className="hero-canvas" />
+      <div ref={canvasHost} className={styles.heroCanvas} />
       {status === "ready" && (
-        <span className="hero-drag-hint mono" aria-hidden="true">
+        <span className={`${styles.heroDragHint} mono`} aria-hidden="true">
           {dragHint}
         </span>
       )}
-      <ul className="hero-legend" aria-hidden="true">
+      <ul className={styles.heroLegend} aria-hidden="true">
         {[2, 1, 0].map((layer) => (
           <li key={layer}>
             <span
-              className="hero-legend-item"
+              className={styles.heroLegendItem}
               data-active={highlight === layer || undefined}
               onPointerEnter={() => pin(layer)}
               onPointerLeave={() => pin(-1)}

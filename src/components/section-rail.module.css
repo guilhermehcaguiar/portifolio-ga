@@ -1,0 +1,76 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.rail {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  z-index: 15;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.rail[data-visible] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rail ol {
+  display: grid;
+  gap: 2px;
+}
+
+.rail a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 24px;
+  font-family: var(--mono-face);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.railLabel {
+  opacity: 0;
+  transform: translateX(6px);
+  white-space: nowrap;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* Barra em escala (composta na GPU) em vez de animar a largura. */
+.railBar {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.4375);
+  transform-origin: right;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast);
+}
+
+.rail a:hover .railLabel,
+.rail a:focus-visible .railLabel {
+  opacity: 1;
+  transform: none;
+}
+
+.rail a[aria-current] {
+  color: var(--ink);
+}
+
+.rail a[aria-current] .railBar {
+  transform: scaleX(1);
+  background: var(--accent);
+}
+
+@media (max-width: 1359px) {
+  .rail {
+    display: none;
+  }
+}

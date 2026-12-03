@@ -16,7 +16,9 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { frameDelta } from "@/lib/motion";
 import type { Theme } from "@/lib/theme";
+import { dragMotion, initialMotion, stepMotion } from "./hero-motion";
 
 // Três camadas empilhadas (banco de dados → API → interface) que ilustram
 // "do banco de dados à interface". Módulo sem React: o componente cria, liga,
@@ -254,8 +256,16 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
   const faceGeometry = new PlaneGeometry(SLAB.width * 0.9, SLAB.width * 0.9);
   const layerDefs = [
     { key: "database", draw: drawDatabase(fonts, labels), roughness: 0.55 },
-    { key: "api", draw: drawApi(fonts, labels.api.toLowerCase()), roughness: 0.55 },
-    { key: "ui", draw: drawInterface(fonts, labels.ui.toLowerCase()), roughness: 0.42 },
+    {
+      key: "api",
+      draw: drawApi(fonts, labels.api.toLowerCase()),
+      roughness: 0.55,
+    },
+    {
+      key: "ui",
+      draw: drawInterface(fonts, labels.ui.toLowerCase()),
+      roughness: 0.42,
+    },
   ] as const;
 
   const stack = new Group();
@@ -279,7 +289,7 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
     face.position.y = SLAB.height / 2 + 0.002;
     group.add(slab, face);
     stack.add(group);
-    return { group, slab, material, faceMaterial, lift: 0, key: def.key };
+    return { group, slab, material, faceMaterial, key: def.key };
   });
 
   const setTheme = (theme: Theme) => {
@@ -305,12 +315,9 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
   // aproximar o cursor afasta as camadas e destaca a camada sob ele.
   const pointer = new Vector2();
   const pointerNdc = new Vector2(9, 9);
-  const tilt = new Vector2();
   const raycaster = new Raycaster();
+  let motion = initialMotion(layers.length);
   let hoverTarget = 0;
-  let hover = 0;
-  let spin = 0.6;
-  let velocity = 0;
   let dragX: number | null = null;
   let pinned = -1;
   let highlighted = -1;
@@ -323,8 +330,7 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
     );
     pointerNdc.set(pointer.x, -pointer.y);
     if (dragX !== null) {
-      velocity = (event.clientX - dragX) * 0.006;
-      spin += velocity;
+      motion = dragMotion(motion, event.clientX - dragX);
       dragX = event.clientX;
     }
   };
@@ -350,21 +356,14 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
   const startedAt = performance.now();
   let frame = 0;
   let active = false;
+  let lastFrame = 0;
 
   const render = (now: number) => {
     frame = requestAnimationFrame(render);
+    const dt = frameDelta(lastFrame || now, now);
+    lastFrame = now;
     const t = (now - startedAt) / 1000;
     const scroll = options.scrollProgress();
-    hover += ((pinned >= 0 ? 1 : hoverTarget) - hover) * 0.08;
-    if (dragX === null) {
-      velocity *= 0.94;
-      spin += velocity + (reducedMotion ? 0 : 0.0018);
-    }
-    tilt.x += (pointer.x - tilt.x) * 0.06;
-    tilt.y += (pointer.y - tilt.y) * 0.06;
-    stack.rotation.y = spin + tilt.x * 0.25;
-    stack.rotation.x = tilt.y * 0.08;
-    stack.position.y = reducedMotion ? 0 : Math.sin(t * 1.1) * 0.05;
 
     let next = pinned;
     if (next < 0 && hoverTarget > 0) {
@@ -378,14 +377,32 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
       container.style.cursor = next >= 0 ? "pointer" : "";
     }
 
+    motion = stepMotion(
+      motion,
+      {
+        dragging: dragX !== null,
+        hoverTarget: pinned >= 0 ? 1 : hoverTarget,
+        pointerX: pointer.x,
+        pointerY: pointer.y,
+        highlighted,
+        autoSpin: !reducedMotion,
+      },
+      dt,
+    );
+    const { hover } = motion;
+    stack.rotation.y = motion.spin + motion.tiltX * 0.25;
+    stack.rotation.x = motion.tiltY * 0.08;
+    stack.position.y = reducedMotion ? 0 : Math.sin(t * 1.1) * 0.05;
+
     const gap = 0.1 + hover * 0.42 + scroll * 1.1;
     layers.forEach((layer, i) => {
       const intro = reducedMotion
         ? 1
         : easeOutQuart(clamp((t - 0.3 - i * 0.16) / 1.1));
-      layer.lift += ((highlighted === i ? 0.28 : 0) - layer.lift) * 0.12;
       layer.group.position.y =
-        (i - 1) * (SLAB.height + gap) + layer.lift + (1 - intro) * (4 + i * 1.2);
+        (i - 1) * (SLAB.height + gap) +
+        motion.lifts[i] +
+        (1 - intro) * (4 + i * 1.2);
       layer.group.rotation.y =
         (i - 1) * (0.06 * hover + 0.25 * scroll) + (1 - intro) * 0.6;
       layer.faceMaterial.opacity = intro;
@@ -397,8 +414,10 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
     setActive(next) {
       if (next === active) return;
       active = next;
-      if (active) frame = requestAnimationFrame(render);
-      else cancelAnimationFrame(frame);
+      if (active) {
+        lastFrame = 0; // retoma sem saltar o tempo em que ficou parada
+        frame = requestAnimationFrame(render);
+      } else cancelAnimationFrame(frame);
     },
     setTheme,
     setPinned(layer) {

@@ -1,14 +1,22 @@
+import PageSection from "@/components/page-section";
 import SectionHeading from "@/components/section-heading";
 import type { Dictionary } from "@/i18n/dictionary";
+import type { SectionLink } from "@/lib/section-links";
 import type { Project } from "@/types/portfolio";
 import CaseStudy from "./case-study";
+import styles from "./case.module.css";
 
 interface CaseSectionProps {
+  section: SectionLink;
   project: Project;
   dict: Dictionary;
 }
 
-export default function CaseSection({ project, dict }: CaseSectionProps) {
+export default function CaseSection({
+  section,
+  project,
+  dict,
+}: CaseSectionProps) {
   const { case: copy, newTab } = dict;
   const steps = (project.gallery ?? []).map((shot) => ({
     key: shot.key,
@@ -20,21 +28,14 @@ export default function CaseSection({ project, dict }: CaseSectionProps) {
   if (!project.deployUrl || steps.length === 0) return null;
 
   return (
-    <section
-      id="case"
-      className="story sheet"
-      aria-labelledby="case-title"
-      tabIndex={-1}
-    >
+    <PageSection section={section} className={`${styles.story} sheet`}>
       <CaseStudy
         steps={steps}
         url={project.deployUrl}
         stack={project.technologies.join(" · ")}
         heading={
           <SectionHeading
-            id="case"
-            index={2}
-            label={copy.label}
+            section={section}
             title={[project.name]}
             suffix={
               <span className="dot" aria-hidden="true">
@@ -43,9 +44,9 @@ export default function CaseSection({ project, dict }: CaseSectionProps) {
             }
           />
         }
-        intro={<p className="case-lead">{copy.lead}</p>}
+        intro={<p className={styles.caseLead}>{copy.lead}</p>}
         actions={
-          <div className="actions case-actions">
+          <div className={`actions ${styles.caseActions}`}>
             <a
               className="btn btn-primary"
               href={project.deployUrl}
@@ -54,7 +55,9 @@ export default function CaseSection({ project, dict }: CaseSectionProps) {
             >
               {copy.website}
               <span className="sr-only">{newTab}</span>
-              <span className="arrow" aria-hidden="true">↗</span>
+              <span className="arrow" aria-hidden="true">
+                ↗
+              </span>
             </a>
             {project.repositoryUrl && (
               <a
@@ -65,12 +68,14 @@ export default function CaseSection({ project, dict }: CaseSectionProps) {
               >
                 {copy.repository}
                 <span className="sr-only">{newTab}</span>
-                <span className="arrow" aria-hidden="true">↗</span>
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             )}
           </div>
         }
       />
-    </section>
+    </PageSection>
   );
 }

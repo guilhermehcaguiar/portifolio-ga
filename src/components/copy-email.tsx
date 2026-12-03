@@ -1,31 +1,34 @@
 "use client";
 
 import { copyEmail } from "@/lib/ui-events";
+import styles from "./contato.module.css";
 
 interface CopyEmailProps {
   email: string;
-  label: string;
   hint: string;
   confirmation: string;
 }
 
 /** O e-mail em destaque; um clique copia o endereço. */
-export default function CopyEmail({ email, label, hint, confirmation }: CopyEmailProps) {
+export default function CopyEmail({
+  email,
+  hint,
+  confirmation,
+}: CopyEmailProps) {
   const [user, domain] = email.split("@");
   return (
     <button
       type="button"
-      className="contact-mail"
-      aria-label={`${label}: ${email}`}
+      className={styles.contactMail}
       onClick={() => copyEmail(email, confirmation)}
     >
-      <span className="contact-mail-address">
+      <span className={styles.contactMailAddress}>
         {user}
         <span className="dot">@</span>
         <wbr />
         {domain}
       </span>
-      <span className="contact-mail-hint mono">{hint}</span>
+      <span className={`${styles.contactMailHint} mono`}>{hint}</span>
     </button>
   );
 }

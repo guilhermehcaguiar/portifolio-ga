@@ -1,0 +1,167 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.story {
+  height: 300vh;
+}
+
+.casePin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding-top: var(--nav-height);
+}
+
+.story :global(.section-head) {
+  margin-bottom: 36px;
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.caseLead {
+  margin-bottom: 22px;
+  font-size: 18px;
+  max-width: 40ch;
+}
+
+.caseSteps {
+  margin-bottom: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.caseSteps li {
+  border-bottom: 1px solid var(--line);
+}
+
+.caseSteps button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 0;
+  text-align: left;
+  color: var(--muted);
+  transition: color var(--duration-base);
+}
+
+.caseSteps :global(.mono) {
+  padding-top: 3px;
+}
+
+.caseSteps b {
+  font-weight: 650;
+  font-size: 16px;
+}
+
+.caseStepText {
+  grid-column: 2;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 14px;
+  transition:
+    max-height var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow);
+}
+
+.caseSteps [data-active] button {
+  color: var(--ink);
+}
+
+.caseSteps [data-active] .caseStepText {
+  max-height: 80px;
+  opacity: 1;
+}
+
+.caseStepFill {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: 0 40px 80px -50px var(--shadow);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.browserBar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.browserBar span {
+  margin-left: 10px;
+}
+
+.browserView {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #000;
+}
+
+.browserShot {
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  scale: 1.04;
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    scale var(--duration-reveal) var(--ease-out);
+}
+
+.browserShot[data-active] {
+  opacity: 1;
+  scale: 1;
+}
+
+.browserMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 899px) {
+  .story {
+    height: auto;
+  }
+
+  .casePin {
+    position: relative;
+    height: auto;
+    padding-block: 88px;
+  }
+
+  .caseGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

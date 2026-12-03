@@ -1,0 +1,66 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ink);
+}
+
+.stackGroup {
+  padding: 24px 24px 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stackGroup:not(:nth-child(3n + 1)) {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.stackGroup h3 {
+  margin-bottom: 14px;
+  font-family: var(--mono-face);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.stackGroup ul {
+  display: grid;
+  gap: 6px;
+}
+
+.stackGroup li {
+  font-size: 20px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.015em;
+  transition:
+    color var(--duration-fast),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.stackGroup li:hover {
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stackGroup li:hover {
+    transform: translateX(4px);
+  }
+}
+
+.stackGroup [data-exploring] li {
+  font-weight: 350;
+}
+
+@media (max-width: 899px) {
+  .stackGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stackGroup:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

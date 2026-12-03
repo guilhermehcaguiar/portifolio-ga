@@ -1,0 +1,169 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.heroStage {
+  position: relative;
+  height: min(62vh, 600px);
+}
+
+.heroStage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4%;
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+}
+
+.layersIllustration {
+  position: absolute;
+  inset: 8% 10%;
+  width: 80%;
+  height: 84%;
+  transition: opacity var(--duration-scene) var(--ease-out);
+}
+
+.heroStage[data-status="ready"] .layersIllustration {
+  opacity: 0;
+}
+
+.layersSlab {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.layersSlab .top,
+.layersSlab .sideLeft,
+.layersSlab .sideRight {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.layersSlab[data-layer="0"] .top {
+  fill: #1b1b19;
+}
+
+.layersSlab[data-layer="0"] .sideLeft {
+  fill: #0d0d0c;
+}
+
+.layersSlab[data-layer="0"] .sideRight {
+  fill: #2a2926;
+}
+
+.layersSlab[data-layer="1"] .top {
+  fill: #2557e8;
+}
+
+.layersSlab[data-layer="1"] .sideLeft {
+  fill: #1a43ba;
+}
+
+.layersSlab[data-layer="1"] .sideRight {
+  fill: #3a68ee;
+}
+
+.layersSlab[data-layer="2"] .top {
+  fill: #fbfaf7;
+}
+
+.layersSlab[data-layer="2"] .sideLeft {
+  fill: #dcd9d1;
+}
+
+.layersSlab[data-layer="2"] .sideRight {
+  fill: #ebe8e1;
+}
+
+.layersShadow {
+  fill: var(--ink);
+  opacity: 0.08;
+}
+
+.heroStage[data-highlight="0"] .layersSlab[data-layer="0"],
+.heroStage[data-highlight="1"] .layersSlab[data-layer="1"],
+.heroStage[data-highlight="2"] .layersSlab[data-layer="2"] {
+  transform: translateY(-14px);
+}
+
+.heroCanvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.heroCanvas:active {
+  cursor: grabbing;
+}
+
+.heroCanvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  animation: fade var(--duration-scene) var(--ease-out) both;
+}
+
+.heroDragHint {
+  position: absolute;
+  left: 0;
+  bottom: 4%;
+  color: var(--muted);
+}
+
+.heroLegend {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+
+.heroLegendItem {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 26px;
+  font-family: var(--mono-face);
+  font-size: 11px;
+  color: var(--muted);
+  cursor: default;
+  transition: color var(--duration-base);
+}
+
+.heroLegendItem i {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.5);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.heroLegendItem[data-active] {
+  color: var(--ink);
+}
+
+.heroLegendItem[data-active] i {
+  transform: scaleX(1);
+  background: var(--accent);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .heroStage {
+    height: 270px;
+    margin-top: 4px;
+  }
+
+  .heroLegend,
+  .heroDragHint {
+    display: none;
+  }
+}
