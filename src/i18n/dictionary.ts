@@ -15,8 +15,8 @@ export interface Dictionary {
     close: string;
     language: string;
     resume: string;
-    palette: string;
-    paletteShort: string;
+    search: string;
+    searchSite: string;
     theme: string;
     sections: string;
   };

@@ -35,9 +35,25 @@ const normalize = (text: string) =>
 function isTyping(target: EventTarget | null) {
   return (
     target instanceof HTMLElement &&
+    // Um campo dentro de um <dialog> fechado não está recebendo texto.
+    !target.closest("dialog:not([open])") &&
     (target.isContentEditable ||
       ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
   );
+}
+
+/** Devolve o foco a quem abriu a busca; se ele sumiu, solta o foco. */
+function restoreFocus(target: Element | null) {
+  if (
+    target instanceof HTMLElement &&
+    target.isConnected &&
+    target.checkVisibility()
+  ) {
+    target.focus({ preventScroll: true });
+    return;
+  }
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active.closest("dialog")) active.blur();
 }
 
 function goTo(href: string) {
@@ -61,6 +77,7 @@ export default function CommandPalette({
 }: CommandPaletteProps) {
   const { palette } = dict;
   const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<Element | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -131,6 +148,7 @@ export default function CommandPalette({
     const open = () => {
       const node = dialog.current;
       if (!node || node.open) return;
+      opener.current = document.activeElement;
       setQuery("");
       setSelected(0);
       node.showModal();
@@ -156,6 +174,8 @@ export default function CommandPalette({
 
   const run = (command?: Command) => {
     if (!command) return;
+    // O comando decide o foco (ex.: a seção de destino); não devolver ao botão.
+    opener.current = null;
     close();
     command.run();
   };
@@ -178,7 +198,10 @@ export default function CommandPalette({
       ref={dialog}
       className={styles.palette}
       aria-label={palette.label}
-      onClose={startScroll}
+      onClose={() => {
+        startScroll();
+        restoreFocus(opener.current);
+      }}
       onClick={(event) => event.target === dialog.current && close()}
     >
       <div className={styles.paletteBox}>

@@ -68,13 +68,29 @@
   letter-spacing: -0.04em;
 }
 
+/* Máscara da entrada: cada linha sobe de baixo de um recorte. O recorte só
+   existe durante a animação e é liberado ao final (unmask), então nenhuma
+   descendente (o "g" de Aguiar) fica cortada, seja qual for a fonte ou o
+   navegador. A folga inferior cobre a animação; a margem negativa mantém o
+   espaçamento entre as linhas. */
 .heroName > span {
   display: block;
-  overflow: hidden;
-  /* Folga para as descendentes (o "g" de Aguiar) dentro da máscara da
-     entrada; a margem negativa mantém o espaçamento entre as linhas. */
+  clip-path: inset(-1em -1em 0 -1em);
   padding-bottom: 0.16em;
   margin-bottom: -0.12em;
+  animation: unmask 1ms linear 1.15s forwards;
+}
+
+@keyframes unmask {
+  to {
+    clip-path: inset(-1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroName > span {
+    clip-path: none;
+  }
 }
 
 .heroName i {

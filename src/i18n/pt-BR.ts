@@ -12,8 +12,8 @@ export const ptBR: Dictionary = {
     close: "Fechar menu de navegação",
     language: "Selecionar idioma",
     resume: "Currículo em PDF",
-    palette: "Abrir navegação rápida",
-    paletteShort: "Navegar",
+    search: "Buscar",
+    searchSite: "Buscar no site",
     theme: "Alternar tema claro ou escuro",
     sections: "Seções da página",
   },
@@ -86,7 +86,7 @@ export const ptBR: Dictionary = {
     resume: "Baixar currículo",
   },
   palette: {
-    label: "Navegação rápida",
+    label: "Busca rápida",
     placeholder: "Para onde você quer ir?",
     goTo: "Ir para",
     actions: "Ações",
@@ -102,7 +102,7 @@ export const ptBR: Dictionary = {
     hintClose: "esc fechar",
   },
   footer: {
-    hint: "Pressione / em qualquer lugar para navegar",
+    hint: "Pressione / em qualquer lugar para buscar",
     top: "Voltar ao início",
   },
   seo: {

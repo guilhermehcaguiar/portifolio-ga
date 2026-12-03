@@ -12,8 +12,8 @@ export const en: Dictionary = {
     close: "Close navigation menu",
     language: "Select language",
     resume: "Résumé PDF",
-    palette: "Open quick navigation",
-    paletteShort: "Navigate",
+    search: "Search",
+    searchSite: "Search the site",
     theme: "Toggle light or dark theme",
     sections: "Page sections",
   },
@@ -89,7 +89,7 @@ export const en: Dictionary = {
     resume: "Download résumé",
   },
   palette: {
-    label: "Quick navigation",
+    label: "Quick search",
     placeholder: "Where do you want to go?",
     goTo: "Go to",
     actions: "Actions",
@@ -105,7 +105,7 @@ export const en: Dictionary = {
     hintClose: "esc close",
   },
   footer: {
-    hint: "Press / anywhere to navigate",
+    hint: "Press / anywhere to search",
     top: "Back to top",
   },
   seo: {

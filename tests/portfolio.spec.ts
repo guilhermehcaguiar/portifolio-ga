@@ -165,6 +165,26 @@ for (const locale of LOCALES) {
         await expect(page.locator("#projetos")).toBeFocused();
       }
 
+      // Busca: botão "Buscar" na barra (PC) ou item dentro do menu (celular).
+      const dialog = page.getByRole("dialog");
+      if (page.viewportSize()!.width < 900) {
+        await expect(
+          page.getByRole("button", { name: /^(Buscar|Search)/ }),
+        ).toBeHidden();
+        await page.locator('button[aria-controls="mobile-menu"]').click();
+        await page
+          .getByRole("button", {
+            name: locale.lang === "en" ? "Search the site" : "Buscar no site",
+          })
+          .click();
+        await expect(page.locator("#mobile-menu")).toBeHidden();
+      } else {
+        await page.getByRole("button", { name: /^(Buscar|Search)/ }).click();
+      }
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+
       await page.locator("body").press("/");
       const palette = page.getByRole("dialog");
       await expect(palette).toBeVisible();

@@ -140,6 +140,14 @@ export default function Navbar({
     };
   }, [open]);
 
+  // A busca do menu fecha o painel antes de abrir a paleta.
+  const searchFromMenu = () => {
+    setOpen(false);
+    // O foco vai para o botão do menu, que volta a recebê-lo ao fechar a busca.
+    toggle.current?.focus();
+    requestAnimationFrame(openPalette);
+  };
+
   const goFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.querySelector<HTMLElement>(
       event.currentTarget.hash,
@@ -184,12 +192,11 @@ export default function Navbar({
               type="button"
               className={`${styles.tool} ${styles.toolPalette}`}
               onClick={openPalette}
-              aria-label={dict.nav.palette}
               aria-keyshortcuts="/ Control+K"
             >
-              <span className={styles.toolLabel}>{dict.nav.paletteShort}</span>
-              <kbd>/</kbd>
               <SearchIcon />
+              <span className={styles.toolLabel}>{dict.nav.search}</span>
+              <kbd aria-hidden="true">/</kbd>
             </button>
             {resume && (
               <a
@@ -252,6 +259,16 @@ export default function Navbar({
             </a>
           ))}
         </nav>
+        <div className="wrap">
+          <button
+            type="button"
+            className={styles.menuSearch}
+            onClick={searchFromMenu}
+          >
+            <SearchIcon />
+            {dict.nav.searchSite}
+          </button>
+        </div>
       </div>
     </>
   );
