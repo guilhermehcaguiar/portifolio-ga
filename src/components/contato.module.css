@@ -1,0 +1,75 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--footer-height));
+  padding-bottom: 80px;
+}
+
+.contact :global(.section-head) {
+  margin-bottom: 32px;
+}
+
+.contactMail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-bottom: 40px;
+  text-align: left;
+  font-size: clamp(24px, 5.2vw, 76px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 116;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.contactMailAddress {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.contactMailAddress::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.contactMail:hover .contactMailAddress::after,
+.contactMail:focus-visible .contactMailAddress::after {
+  transform: scaleX(1);
+}
+
+.contactMailHint {
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.contactLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  transition: border-color var(--duration-base);
+}
+
+.contactLinks a:hover {
+  border-color: var(--ink);
+}

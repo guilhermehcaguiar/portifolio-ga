@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
+import { THEME_COLORS } from "@/lib/theme";
 function getSiteUrl() {
   const raw = process.env.SITE_URL;
   if (!raw) return undefined;
@@ -55,7 +56,7 @@ export function portfolioMetadata(locale: Locale): Metadata {
 // Cor da barra do navegador acompanha o tema do sistema.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F3EF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F0F0E" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
   ],
 };

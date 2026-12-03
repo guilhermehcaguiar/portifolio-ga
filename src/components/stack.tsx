@@ -1,30 +1,24 @@
 import type { Dictionary } from "@/i18n/dictionary";
+import type { SectionLink } from "@/lib/section-links";
 import type { StackCategory } from "@/types/portfolio";
+import PageSection from "./page-section";
 import SectionHeading from "./section-heading";
+import styles from "./stack.module.css";
 
 interface StackProps {
+  section: SectionLink;
   categories: StackCategory[];
   dict: Dictionary;
 }
 
-export default function Stack({ categories, dict }: StackProps) {
+export default function Stack({ section, categories, dict }: StackProps) {
   return (
-    <section
-      id="stack"
-      className="section sheet"
-      aria-labelledby="stack-title"
-      tabIndex={-1}
-    >
+    <PageSection section={section} className="section sheet">
       <div className="wrap" data-leave>
-        <SectionHeading
-          id="stack"
-          index={4}
-          label={dict.stack.label}
-          title={dict.stack.title}
-        />
-        <div className="stack-grid">
+        <SectionHeading section={section} title={dict.stack.title} />
+        <div className={styles.stackGrid}>
           {categories.map((category) => (
-            <div key={category.key} className="stack-group" data-fade>
+            <div key={category.key} className={styles.stackGroup}>
               <h3 className="mono muted">{category.title}</h3>
               <ul data-exploring={category.key === "explorando" || undefined}>
                 {category.items.map((item) => (
@@ -35,6 +29,6 @@ export default function Stack({ categories, dict }: StackProps) {
           ))}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 }

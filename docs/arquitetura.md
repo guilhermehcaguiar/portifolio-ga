@@ -118,3 +118,17 @@ Aprovado pelo usuário a partir do mockup v2. Implementado na branch `feat/redes
 
 ### Testes
 `tests/portfolio.spec.ts` (375/768/1440 px, movimento reduzido) e `tests/motion.spec.ts` (1440 px, animado, WebGL por SwiftShader). Headless, dois processos. 25 testes.
+
+## Animações e arquitetura — 02/12/2026
+
+Aprovados pelo usuário a partir da revisão com emil:improve-animations e mattpocock-skills:improve-codebase-architecture (A2, A3, A5, A6, A7, C1–C5; A1 e A4 recusados: a paleta mantém a animação de abertura e o movimento reduzido continua sem transições).
+
+- **Apresentação de projetos (`lib/projects.ts`):** `projectDestination` é a única regra de destino (case → site → repositório) e `toProjectEntries` entrega Projects prontos para o índice e a paleta. `Project.inUse` marca o projeto em operação exibido na abertura; `hero.sqlTable` vem do dicionário.
+- **Registro de seções (`lib/section-links.ts`):** id, rótulo, `titleId` e numeração vêm de uma lista ordenada. `PageSection` aplica id, `aria-labelledby` e foco; `SectionHeading` e `SectionIndex` leem o registro. Os rótulos repetidos do dicionário foram removidos.
+- **Quadro de rolagem (`lib/scroll-frame.ts` + `lib/scroll-progress.ts`):** uma escuta de scroll/resize e um `requestAnimationFrame` para a página; cada quadro roda todas as leituras de layout antes das escritas. Cenas, seção ativa, palco 3D e case são consumidores; os cálculos de progresso são funções puras.
+- **Física do 3D (`hero/hero-motion.ts`):** `stepMotion(estado, entrada, dt)` é puro e independente da taxa de quadros (suavização por `damp` em `lib/motion.ts`, inércia por integral exata). Em 120/144 Hz o movimento tem a mesma velocidade que em 60 Hz. A prévia do índice usa o mesmo `damp`.
+- **CSS Modules:** `globals.css` guarda tokens, base, primitivos compartilhados (`wrap`, `mono`, `btn`, `chip`, `tag`, cabeçalhos de seção), revelação dos títulos e movimento reduzido. Cada seção tem seu `*.module.css` ao lado do componente, com as próprias media queries. Testes e scripts usam atributos de dados (`data-hero-stage`, `data-project`, `data-rail`, `data-toast`…) em vez de classes.
+- **Animações:** tokens `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` e escala `--duration-*`; movimentos de hover só com `(hover: hover) and (pointer: fine)`; compressão de 0,97 em chips e controles da navbar; prévia surge de 0,95; trilho e legenda animam `scaleX`; o pulso usa um pseudo-elemento com transform/opacidade.
+- **Correção:** com `display: contents` no agrupador de tipo e etiqueta, a etiqueta ocupava a coluna das tecnologias no desktop; as colunas agora são explícitas a partir de 900 px.
+
+**Testes:** Vitest (`npm run test:unit`, 11 testes, também na CI) e Playwright (`npm run test:e2e`, 37 testes, só arquivos `*.spec.ts`).

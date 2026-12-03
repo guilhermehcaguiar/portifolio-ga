@@ -1,48 +1,33 @@
+import PageSection from "@/components/page-section";
 import SectionHeading from "@/components/section-heading";
 import { filterTechnologies } from "@/data/portfolio";
 import type { Dictionary } from "@/i18n/dictionary";
+import { toProjectEntries } from "@/lib/projects";
+import type { SectionLink } from "@/lib/section-links";
 import type { Project } from "@/types/portfolio";
-import ProjectIndex, { type IndexEntry } from "./project-index";
+import ProjectIndex from "./project-index";
 
 interface ProjectsSectionProps {
+  section: SectionLink;
   projects: Project[];
   dict: Dictionary;
 }
 
-/** Destino da linha: o case na página, o site publicado ou o repositório. */
-function destination(project: Project) {
-  if (project.isFeatured) return { href: "#case", external: false };
-  const href = project.deployUrl ?? project.repositoryUrl;
-  return { href, external: Boolean(href) };
-}
-
-export default function ProjectsSection({ projects, dict }: ProjectsSectionProps) {
-  const entries: IndexEntry[] = projects.map((project) => ({
-    key: project.key,
-    name: project.name,
-    type: project.type ?? "",
-    technologies: project.technologies,
-    kind: project.kind,
-    kindLabel: dict.projects.kinds[project.kind],
-    image: project.image,
-    ...destination(project),
-  }));
+export default function ProjectsSection({
+  section,
+  projects,
+  dict,
+}: ProjectsSectionProps) {
+  const entries = toProjectEntries(projects, dict.projects.kinds);
 
   return (
-    <section
-      id="projetos"
+    <PageSection
+      section={section}
       className="section sheet"
-      aria-labelledby="projetos-title"
-      tabIndex={-1}
-      data-sheet
+      data={{ "data-sheet": true }}
     >
       <div className="wrap" data-leave>
-        <SectionHeading
-          id="projetos"
-          index={1}
-          label={dict.nav.projects}
-          title={dict.projects.title}
-        />
+        <SectionHeading section={section} title={dict.projects.title} />
         <ProjectIndex
           entries={entries}
           filters={filterTechnologies}
@@ -55,6 +40,6 @@ export default function ProjectsSection({ projects, dict }: ProjectsSectionProps
           }}
         />
       </div>
-    </section>
+    </PageSection>
   );
 }

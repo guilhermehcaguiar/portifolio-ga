@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { onToast } from "@/lib/ui-events";
+import styles from "./toaster.module.css";
 
 const DURATION = 1800;
 
@@ -25,7 +26,12 @@ export default function Toaster() {
   }, []);
 
   return (
-    <div className="toast mono" role="status" data-visible={visible || undefined}>
+    <div
+      className={`${styles.toast} mono`}
+      role="status"
+      data-toast
+      data-visible={visible || undefined}
+    >
       {message}
     </div>
   );

@@ -1,0 +1,28 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.toast:empty {
+  visibility: hidden;
+}
+
+.toast[data-visible] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

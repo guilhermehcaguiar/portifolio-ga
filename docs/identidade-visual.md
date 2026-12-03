@@ -19,8 +19,9 @@
 | `--line` | `#DCD9D1` | `#2B2A27` | Divisórias e contornos |
 | `--hover` | `#EAE7DF` | `#1E1D1B` | Linha do índice em foco, opção ativa |
 | `--accent` | `#2557E8` | `#6A93FF` | Ponto da marca, filtro ativo, barras de progresso |
+| `--success` | `#157347` | `#4CC88A` | Etiqueta "Público" (5,29:1 no claro) |
 
-O tema claro é o padrão; o escuro fica salvo em `localStorage` (`ga-theme`) e é aplicado antes da primeira pintura.
+Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do botão fica em `localStorage` (`ga-theme`). O tema e a cor da barra do navegador são aplicados antes da primeira pintura.
 
 ## Tipografia
 - **Archivo** (`--font-display`), variável com eixo de largura (`wdth` 62–125):
@@ -30,7 +31,8 @@ O tema claro é o padrão; o escuro fica salvo em `localStorage` (`ga-theme`) e 
 - **Martian Mono** (`--font-mono`), largura 87, 11–12 px: numeração de seções (`01 / Projetos`), rótulos, filtros, etiquetas e dicas.
 
 ## Componentes
-- **Navbar:** fixa, translúcida com blur; links com sublinhado que se desenha; botão de navegação rápida (`/`), PT/EN, tema e menu em tela cheia abaixo de 900 px. Barra de progresso de 1 px na base.
+- **Navbar:** fixa, translúcida com blur; links com sublinhado que se desenha; botão de navegação rápida (`/` no desktop, lupa no toque), PT/EN, tema e menu em tela cheia abaixo de 900 px (painel fora da navbar, fundo travado e inerte). Alvos de 44 px no celular. Barra de progresso de 1 px na base.
+- **Favicon e imagem social:** fundo papel, "GA" em peso forte e ponto azul; o favicon troca de cores com o tema do sistema.
 - **Abertura:** fixa no desktop. Nome em duas linhas, texto e duas ações à esquerda; ilustração 3D de três camadas à direita (banco de dados, API, interface) com legenda; três fatos confirmados na base.
 - **Seções:** grade de 200 px (numeração mono) + conteúdo; respiro de 120 px (88 px no celular).
 - **Índice de projetos:** linhas com número, nome, tipo, tecnologias, etiqueta (`Público`, `Interno`, `Acadêmico`, `Pessoal`) e seta. Filtro por tecnologia em chips; prévia flutuante com captura real ou cartão tipográfico.
@@ -40,7 +42,7 @@ O tema claro é o padrão; o escuro fica salvo em `localStorage` (`ga-theme`) e 
 
 ## Movimento
 - Entrada única da abertura (nome sobe de uma máscara, demais blocos em sequência curta).
-- Títulos de seção sobem palavra a palavra ao entrar na tela; parágrafos e grupos com fade de 22 px.
+- Títulos de seção sobem palavra a palavra ao entrar na tela. Parágrafos, grupos e itens nunca ficam escondidos (sem fade em blocos).
 - Abertura recua (escala 0,92 e opacidade) enquanto Projetos desliza por cima com cantos de 28 px que se alinham ao topo; conteúdo de cada seção recua ao sair.
 - Case: a seção fica presa por três telas e a rolagem troca as capturas.
 - Somente `transform`, `opacity` e uma variável de raio são animados na rolagem.
@@ -101,3 +103,17 @@ O tema claro é o padrão; o escuro fica salvo em `localStorage` (`ga-theme`) e 
 - Tecnologias dos projetos em lista mono compacta, uma por linha, sem borda (mesmo estilo do case Alambrado); em cards internos e no destaque sem imagem, duas colunas a partir de 768 px.
 - Destaque sem imagem (TransLog) com colunas 1,25fr/1fr, sem o vazio no centro.
 - Seletor de idioma no mesmo tamanho de fonte dos links da navbar (14 px).
+
+## Movimento — tokens (02/12/2026)
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entradas, saídas e respostas da interface |
+| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Movimentos dentro da tela |
+| `--duration-fast` | 160 ms | Compressão, hover de cor |
+| `--duration-base` | 250 ms | Menus, trilho, filtros, aviso |
+| `--duration-slow` | 400 ms | Troca de etapa do case, sublinhados |
+| `--duration-scene` | 600 ms | Fade do 3D |
+| `--duration-entrance` / `--duration-reveal` / `--duration-draw` | 800 / 900 / 1200 ms | Entrada da abertura, títulos, linha do índice |
+
+Hover com deslocamento só em dispositivos com mouse. O nome da abertura tem folga inferior na máscara para as descendentes (o "g" de Aguiar).

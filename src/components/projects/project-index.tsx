@@ -3,22 +3,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { format } from "@/lib/format";
-import type { ProjectKind } from "@/types/portfolio";
-
-export interface IndexEntry {
-  key: string;
-  name: string;
-  type: string;
-  technologies: string[];
-  kind: ProjectKind;
-  kindLabel: string;
-  href: string | null;
-  external: boolean;
-  image?: string;
-}
+import { damp, frameDelta } from "@/lib/motion";
+import type { ProjectEntry } from "@/lib/projects";
+import styles from "./project-index.module.css";
 
 interface ProjectIndexProps {
-  entries: IndexEntry[];
+  entries: ProjectEntry[];
   filters: readonly string[];
   labels: {
     filter: string;
@@ -30,6 +20,8 @@ interface ProjectIndexProps {
 }
 
 const PEEK_OFFSET = 200;
+/** Fração da distância percorrida por quadro (60 fps) ao seguir o cursor. */
+const PEEK_FOLLOW = 0.18;
 
 /** Prévia que acompanha o cursor com atraso suave (só em ponteiro fino). */
 function usePeek() {
@@ -38,17 +30,21 @@ function usePeek() {
 
   useEffect(() => {
     let frame = 0;
+    let last = 0;
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
-    const step = () => {
+    const step = (now: number) => {
       const node = element.current;
       if (!node) return;
-      current.x += (target.x - current.x) * 0.18;
-      current.y += (target.y - current.y) * 0.18;
+      const dt = frameDelta(last || now - 1000 / 60, now);
+      last = now;
+      current.x = damp(current.x, target.x, PEEK_FOLLOW, dt);
+      current.y = damp(current.y, target.y, PEEK_FOLLOW, dt);
       node.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%)`;
       const moving =
         Math.abs(target.x - current.x) + Math.abs(target.y - current.y) > 0.5;
       frame = moving ? requestAnimationFrame(step) : 0;
+      if (!frame) last = 0;
     };
     mover.current = (x, y, jump) => {
       target.x = x + PEEK_OFFSET;
@@ -72,10 +68,10 @@ export default function ProjectIndex({
   labels,
 }: ProjectIndexProps) {
   const [filter, setFilter] = useState<string | null>(null);
-  const [peek, setPeek] = useState<IndexEntry | null>(null);
+  const [peek, setPeek] = useState<ProjectEntry | null>(null);
   const { element: peekElement, move } = usePeek();
 
-  const matches = (entry: IndexEntry) =>
+  const matches = (entry: ProjectEntry) =>
     filter === null || entry.technologies.includes(filter);
   const matching = entries.filter(matches).length;
   const status =
@@ -89,8 +85,16 @@ export default function ProjectIndex({
 
   return (
     <>
-      <div className="index-filter" role="group" aria-label={labels.filter}>
-        <span className="mono muted index-filter-label" aria-hidden="true">
+      <div
+        className={styles.indexFilter}
+        role="group"
+        data-index-filter
+        aria-label={labels.filter}
+      >
+        <span
+          className={`mono muted ${styles.indexFilterLabel}`}
+          aria-hidden="true"
+        >
           {labels.filter}
         </span>
         {[null, ...filters].map((tech) => (
@@ -104,13 +108,13 @@ export default function ProjectIndex({
             {tech ?? labels.all}
           </button>
         ))}
-        <span className="mono muted index-count" role="status">
+        <span className={`mono muted ${styles.indexCount}`} role="status">
           {status}
         </span>
       </div>
 
       <ol
-        className="index"
+        className={styles.index}
         data-draw
         onPointerMove={(event) => move(event.clientX, event.clientY)}
         onPointerLeave={() => setPeek(null)}
@@ -120,7 +124,8 @@ export default function ProjectIndex({
           return (
             <li
               key={entry.key}
-              className="index-row"
+              data-project={entry.key}
+              className={styles.indexRow}
               data-dim={!match || undefined}
               onPointerEnter={(event) => {
                 if (event.pointerType !== "mouse" || !match) return;
@@ -128,10 +133,10 @@ export default function ProjectIndex({
                 setPeek(entry);
               }}
             >
-              <span className="index-number mono" aria-hidden="true">
+              <span className={`${styles.indexNumber} mono`} aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="index-name">
+              <h3 className={styles.indexName}>
                 {entry.href ? (
                   <a
                     href={entry.href}
@@ -149,8 +154,13 @@ export default function ProjectIndex({
                   entry.name
                 )}
               </h3>
-              <p className="index-type">{entry.type}</p>
-              <p className="index-tech mono">
+              <div className={styles.indexMeta}>
+                <p className={styles.indexType}>{entry.type}</p>
+                <span className="tag mono" data-kind={entry.kind}>
+                  {entry.kindLabel}
+                </span>
+              </div>
+              <p className={`${styles.indexTech} mono`}>
                 {entry.technologies.map((tech, j) => (
                   <span key={tech}>
                     {j > 0 && " · "}
@@ -158,10 +168,16 @@ export default function ProjectIndex({
                   </span>
                 ))}
               </p>
-              <span className="tag mono" data-kind={entry.kind}>
-                {entry.kindLabel}
-              </span>
-              <span className="index-arrow" aria-hidden="true">
+              {entry.image && (
+                <span
+                  className={styles.indexThumb}
+                  data-thumb
+                  aria-hidden="true"
+                >
+                  <Image src={entry.image} alt="" fill sizes="72px" />
+                </span>
+              )}
+              <span className={styles.indexArrow} aria-hidden="true">
                 ↗
               </span>
             </li>
@@ -171,7 +187,7 @@ export default function ProjectIndex({
 
       <div
         ref={peekElement}
-        className="index-peek"
+        className={styles.indexPeek}
         data-visible={peek ? true : undefined}
         aria-hidden="true"
       >
@@ -182,11 +198,11 @@ export default function ProjectIndex({
             alt=""
             fill
             sizes="340px"
-            className="index-peek-image"
+            className={styles.indexPeekImage}
           />
         ) : (
           peek && (
-            <div className="index-peek-card">
+            <div className={styles.indexPeekCard}>
               <span className="mono">{peek.kindLabel}</span>
               <b>{peek.name}</b>
               <span className="mono">{peek.technologies.join(" / ")}</span>

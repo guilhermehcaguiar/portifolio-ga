@@ -1,0 +1,306 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.indexFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.indexFilterLabel {
+  margin-right: 8px;
+}
+
+.indexCount {
+  margin-left: auto;
+}
+
+.index {
+  position: relative;
+}
+
+.index::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform var(--duration-draw) var(--ease-out);
+}
+
+:global(.js) .index[data-draw]:not(:global(.is-in))::before {
+  transform: scaleX(0);
+}
+
+.indexRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1.3fr 1fr 1.4fr 110px 28px;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.indexRow::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -1);
+  z-index: -1;
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.indexRow:hover::before,
+.indexRow:focus-within::before {
+  opacity: 1;
+}
+
+.indexRow[data-dim] {
+  opacity: 0.2;
+}
+
+.indexMeta {
+  display: contents;
+}
+
+.indexThumb {
+  display: none;
+}
+
+.indexNumber {
+  color: var(--muted);
+}
+
+.indexName {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.indexName a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.indexName a:focus-visible {
+  outline: none;
+}
+
+.indexRow:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indexRow:hover .indexName {
+    transform: translateX(8px);
+  }
+
+  .indexRow:hover .indexArrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+.indexType {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.indexTech {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.indexTech mark {
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  transition: color var(--duration-fast);
+}
+
+.indexTech mark[data-hit] {
+  color: var(--accent);
+}
+
+.indexArrow {
+  font-size: 20px;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    color var(--duration-fast);
+}
+
+.indexRow:hover .indexArrow {
+  color: var(--accent);
+}
+
+.indexPeek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 340px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: 0 30px 60px -20px var(--shadow);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    scale var(--duration-base) var(--ease-out);
+  will-change: transform;
+}
+
+.indexPeek[data-visible] {
+  opacity: 1;
+  scale: 1;
+}
+
+.indexPeekImage {
+  object-fit: cover;
+  object-position: top;
+}
+
+.indexPeekCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.indexPeekCard :global(.mono) {
+  opacity: 0.6;
+}
+
+.indexPeekCard b {
+  font-size: 32px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@media (max-width: 899px) {
+  .indexCount {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .indexRow {
+    grid-template-columns: 28px 1fr 72px;
+    gap: 6px 12px;
+    padding: 16px 0;
+  }
+
+  .indexNumber {
+    grid-row: 1;
+    align-self: baseline;
+  }
+
+  .indexName,
+  .indexMeta,
+  .indexTech {
+    grid-column: 2;
+  }
+
+  .indexMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .indexArrow {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .indexThumb {
+    position: relative;
+    display: block;
+    grid-column: 3;
+    grid-row: 1 / 4;
+    align-self: center;
+    width: 72px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .indexThumb img {
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .indexRow:has(.indexThumb) .indexArrow {
+    display: none;
+  }
+
+  .indexPeek {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .indexPeek {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .index[data-draw]:not(:global(.is-in))::before {
+    transform: none;
+  }
+}
+
+/* Desktop: colunas fixas. O tipo e a etiqueta vivem num agrupador
+   (display: contents) para o layout do celular; sem posição explícita,
+   a etiqueta ocuparia a coluna das tecnologias. */
+@media (min-width: 900px) {
+  .indexRow > *,
+  .indexMeta > * {
+    grid-row: 1;
+  }
+
+  .indexNumber {
+    grid-column: 1;
+  }
+
+  .indexName {
+    grid-column: 2;
+  }
+
+  .indexType {
+    grid-column: 3;
+  }
+
+  .indexTech {
+    grid-column: 4;
+  }
+
+  .indexMeta :global(.tag) {
+    grid-column: 5;
+  }
+
+  .indexArrow {
+    grid-column: 6;
+  }
+}

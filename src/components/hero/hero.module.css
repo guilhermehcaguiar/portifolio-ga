@@ -1,0 +1,186 @@
+/* Módulo de estilos gerado a partir do globals.css (redesign editorial).
+   Classes compartilhadas (wrap, mono, btn, chip, tag...) continuam globais. */
+
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.heroContent {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding-top: calc(var(--nav-height) + 24px);
+  padding-bottom: 28px;
+  transform-origin: 50% 30%;
+}
+
+.heroTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.heroStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ponto "disponível": o anel cresce e some só com transform/opacity
+   (sem repintar box-shadow a cada quadro). */
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pulse);
+}
+
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--pulse);
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+
+.heroMain {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 0;
+}
+
+.heroName {
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(44px, 6.4vw, 94px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.heroName > span {
+  display: block;
+  overflow: hidden;
+  /* Folga para as descendentes (o "g" de Aguiar) dentro da máscara da
+     entrada; a margem negativa mantém o espaçamento entre as linhas. */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.12em;
+}
+
+.heroName i {
+  display: inline-block;
+  font-style: normal;
+  animation: rise var(--duration-reveal) var(--ease-out) 0.1s both;
+}
+
+.heroName > span + span i {
+  animation-delay: 0.2s;
+}
+
+.heroName :global(.light) {
+  font-weight: 300;
+}
+
+.heroLead {
+  max-width: 34ch;
+  margin: 28px 0 32px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.enter {
+  animation: enter var(--duration-entrance) var(--ease-out) both;
+}
+
+.enter1 {
+  animation-delay: 0.35s;
+}
+
+.enter2 {
+  animation-delay: 0.45s;
+}
+
+.enter3 {
+  animation-delay: 0.6s;
+}
+
+.heroFacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.heroFacts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.heroFacts dt {
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+
+  .heroTop {
+    margin-bottom: 20px;
+  }
+
+  .heroMain {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .heroName {
+    font-size: 13vw;
+  }
+
+  .heroFacts {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}

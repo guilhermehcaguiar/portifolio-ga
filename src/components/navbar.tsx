@@ -5,9 +5,15 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary";
 import { useActiveSection } from "@/lib/active-section";
 import type { SectionLink } from "@/lib/section-links";
-import { toggleTheme } from "@/lib/theme";
+import { followSystemTheme, toggleTheme } from "@/lib/theme";
 import { openPalette } from "@/lib/ui-events";
-import { focusSection, scrollToTarget } from "./smooth-scroll";
+import {
+  focusSection,
+  scrollToTarget,
+  startScroll,
+  stopScroll,
+} from "./smooth-scroll";
+import styles from "./navbar.module.css";
 
 interface NavbarProps {
   dict: Dictionary;
@@ -17,11 +23,57 @@ interface NavbarProps {
 }
 
 const DESKTOP = "(min-width: 900px)";
+// Com o menu aberto, o resto da página não rola nem recebe foco.
+const BACKGROUND = "#conteudo, [data-site-footer], [data-rail]";
+
+function lockBackground(locked: boolean) {
+  const root = document.documentElement;
+  root.style.overflow = locked ? "hidden" : "";
+  document
+    .querySelectorAll<HTMLElement>(BACKGROUND)
+    .forEach((element) => (element.inert = locked));
+  if (locked) stopScroll();
+  else startScroll();
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      className={styles.toolSearch}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <circle
+        cx="11"
+        cy="11"
+        r="7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="m20 20-3.5-3.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 function ThemeIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
       <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
     </svg>
   );
@@ -30,12 +82,12 @@ function ThemeIcon() {
 function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
   const english = locale === "en";
   return (
-    <nav className="lang" aria-label={label}>
+    <nav className={styles.lang} aria-label={label}>
       {english ? (
         // Cada idioma é um layout raiz: a troca carrega um novo documento.
         // eslint-disable-next-line @next/next/no-html-link-for-pages
-        <a href="/" hrefLang="pt-BR" lang="pt-BR" aria-label="Português (Brasil)">
-          PT
+        <a href="/" hrefLang="pt-BR" lang="pt-BR">
+          PT<span className="sr-only"> Português (Brasil)</span>
         </a>
       ) : (
         <span aria-current="true">PT</span>
@@ -44,24 +96,33 @@ function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
       {english ? (
         <span aria-current="true">EN</span>
       ) : (
-        <a href="/en" hrefLang="en" lang="en" aria-label="English">
-          EN
+        <a href="/en" hrefLang="en" lang="en">
+          EN<span className="sr-only"> English</span>
         </a>
       )}
     </nav>
   );
 }
 
-export default function Navbar({ dict, locale, sections, resume }: NavbarProps) {
+export default function Navbar({
+  dict,
+  locale,
+  sections,
+  resume,
+}: NavbarProps) {
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const links = sections.filter((section) => section.inNav);
 
-  // Menu móvel: foco no primeiro link, Escape fecha, desktop fecha sozinho.
+  useEffect(followSystemTheme, []);
+
+  // Menu móvel: trava o fundo, foco no primeiro link, Escape fecha,
+  // e passar para o desktop fecha sozinho.
   useEffect(() => {
     if (!open) return;
+    lockBackground(true);
     menu.current?.querySelector("a")?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -72,11 +133,10 @@ export default function Navbar({ dict, locale, sections, resume }: NavbarProps) 
     const onDesktop = () => desktop.matches && setOpen(false);
     document.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onDesktop);
-    document.documentElement.dataset.menuOpen = "true";
     return () => {
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onDesktop);
-      delete document.documentElement.dataset.menuOpen;
+      lockBackground(false);
     };
   }, [open]);
 
@@ -96,67 +156,85 @@ export default function Navbar({ dict, locale, sections, resume }: NavbarProps) 
   };
 
   return (
-    <header className="nav" data-menu-open={open || undefined}>
-      <div className="wrap nav-row">
-        <a className="brand" href="#inicio" aria-label={`GA., ${dict.footer.top}`}>
-          GA<span className="dot">.</span>
-        </a>
+    <>
+      <header className={styles.nav} data-menu-open={open || undefined}>
+        <div className={`wrap ${styles.navRow}`}>
+          <a
+            className={styles.brand}
+            href="#inicio"
+            aria-label={`GA., ${dict.footer.top}`}
+          >
+            GA<span className="dot">.</span>
+          </a>
 
-        <nav className="nav-links" aria-label={dict.nav.label}>
-          {links.map((link) => (
-            <a
-              key={link.id}
-              href={link.href}
-              aria-current={active === link.id ? "location" : undefined}
+          <nav className={styles.navLinks} aria-label={dict.nav.label}>
+            {links.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                aria-current={active === link.id ? "location" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className={styles.navTools}>
+            <button
+              type="button"
+              className={`${styles.tool} ${styles.toolPalette}`}
+              onClick={openPalette}
+              aria-label={dict.nav.palette}
+              aria-keyshortcuts="/ Control+K"
             >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="nav-tools">
-          <button
-            type="button"
-            className="tool tool-palette"
-            onClick={openPalette}
-            aria-label={dict.nav.palette}
-            aria-keyshortcuts="/ Control+K"
-          >
-            <span className="tool-label">{dict.nav.paletteShort}</span>
-            <kbd>/</kbd>
-          </button>
-          {resume && (
-            <a className="tool tool-resume" href={resume} download>
-              {dict.nav.resume}
-            </a>
-          )}
-          <LanguageSwitch locale={locale} label={dict.nav.language} />
-          <button
-            type="button"
-            className="tool tool-icon"
-            onClick={toggleTheme}
-            aria-label={dict.nav.theme}
-          >
-            <ThemeIcon />
-          </button>
-          <button
-            ref={toggle}
-            type="button"
-            className="tool tool-icon nav-toggle"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? dict.nav.close : dict.nav.open}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="nav-toggle-lines" aria-hidden="true" />
-          </button>
+              <span className={styles.toolLabel}>{dict.nav.paletteShort}</span>
+              <kbd>/</kbd>
+              <SearchIcon />
+            </button>
+            {resume && (
+              <a
+                className={`${styles.tool} ${styles.toolResume}`}
+                href={resume}
+                download
+              >
+                {dict.nav.resume}
+              </a>
+            )}
+            <LanguageSwitch locale={locale} label={dict.nav.language} />
+            <button
+              type="button"
+              className={`${styles.tool} ${styles.toolIcon}`}
+              onClick={toggleTheme}
+              aria-label={dict.nav.theme}
+            >
+              <ThemeIcon />
+            </button>
+            <button
+              ref={toggle}
+              type="button"
+              className={`${styles.tool} ${styles.toolIcon} ${styles.navToggle}`}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? dict.nav.close : dict.nav.open}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className={styles.navToggleLines} aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
+        <span
+          className={styles.navProgress}
+          data-scroll-progress
+          aria-hidden="true"
+        />
+      </header>
 
+      {/* Fora do <header>: o desfoque da navbar não pode virar o bloco de
+        contenção do painel fixo (no Safari, ele deixaria de cobrir a tela). */}
       <div
         ref={menu}
         id="mobile-menu"
-        className="mobile-menu"
+        className={styles.mobileMenu}
         hidden={!open}
       >
         <nav className="wrap" aria-label={dict.nav.label}>
@@ -175,7 +253,6 @@ export default function Navbar({ dict, locale, sections, resume }: NavbarProps) 
           ))}
         </nav>
       </div>
-      <span className="nav-progress" data-scroll-progress aria-hidden="true" />
-    </header>
+    </>
   );
 }

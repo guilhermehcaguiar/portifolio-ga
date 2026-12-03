@@ -58,7 +58,7 @@ Os currículos destinados ao site podem ser versionados. Tudo em `public/` fica 
 | Local                   | Responsabilidade                                                     |
 | ----------------------- | -------------------------------------------------------------------- |
 | `src/app/`              | Rotas, layouts raiz de PT/EN, estilos, favicon, robots e sitemap.    |
-| `src/components/`       | Seções, navbar, paleta, efeitos de rolagem; `hero/` e `projects/`.   |
+| `src/components/`       | Seções e seus CSS Modules, navbar, paleta; `hero/` e `projects/`.    |
 | `src/data/portfolio.ts` | Dados pessoais, projetos, tecnologias, URLs e traduções do conteúdo. |
 | `src/i18n/`             | Textos da interface e contrato de tradução.                          |
 | `src/lib/`              | Metadata, seções, seção ativa, tema, eventos de interface, currículo. |
@@ -76,6 +76,7 @@ Conteúdo profissional e resultados devem usar informações confirmadas. Empres
 npm run lint
 npm run build
 npm run typecheck
+npm run test:unit
 npx playwright install chromium
 npm run test:e2e
 ```
@@ -84,7 +85,9 @@ Execute o build antes dos testes de navegador. Ele também gera os tipos de rota
 
 Playwright usa o build de produção na porta `3091`. A configuração local reaproveita um servidor existente nessa porta; antes de testar alterações, encerre a prévia antiga ou reinicie-a com o build atualizado.
 
-A suíte roda sempre em modo headless, com no máximo dois processos, para não travar a máquina. Os testes funcionais cobrem PT/EN em 375, 768 e 1440 px com movimento reduzido: estrutura, destinos reais, filtro, menu móvel, idioma, paleta de comandos, cópia do e-mail, tema persistente e versão estática da abertura. Um teste separado (`tests/motion.spec.ts`, só em 1440 px) valida o 3D, o recuo da abertura, o case guiado pela rolagem e a navegação ativa.
+Os testes de unidade (Vitest, `tests/unit/`) cobrem os módulos puros: física do 3D independente da taxa de quadros, cálculos de progresso da rolagem e destinos dos projetos. Não precisam de build nem de navegador.
+
+A suíte de navegador roda sempre em modo headless, com no máximo dois processos, para não travar a máquina. Os testes funcionais cobrem PT/EN em 375, 768 e 1440 px com movimento reduzido: estrutura, destinos reais, filtro, menu móvel, idioma, paleta de comandos, cópia do e-mail, tema persistente e versão estática da abertura. Um teste separado (`tests/motion.spec.ts`, só em 1440 px) valida o 3D, o recuo da abertura, o case guiado pela rolagem e a navegação ativa.
 
 ## Pasta `.github`
 

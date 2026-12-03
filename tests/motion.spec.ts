@@ -7,9 +7,11 @@ test("3D, rolagem entre seções e case guiado", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
 
-  const stage = page.locator(".hero-stage");
-  await expect(stage).toHaveAttribute("data-status", "ready", { timeout: 15_000 });
-  await expect(page.locator(".hero-canvas canvas")).toHaveCount(1);
+  const stage = page.locator("[data-hero-stage]");
+  await expect(stage).toHaveAttribute("data-status", "ready", {
+    timeout: 15_000,
+  });
+  await expect(page.locator("[data-hero-stage] canvas")).toHaveCount(1);
 
   const scrollPage = (y: number) =>
     page.evaluate((top) => window.scrollTo(0, top), y);
@@ -17,7 +19,9 @@ test("3D, rolagem entre seções e case guiado", async ({ page }) => {
   await scrollPage(450);
   await expect
     .poll(() =>
-      page.locator("[data-hero-content]").evaluate((el) => getComputedStyle(el).transform),
+      page
+        .locator("[data-hero-content]")
+        .evaluate((el) => getComputedStyle(el).transform),
     )
     .not.toBe("none");
 
@@ -26,23 +30,28 @@ test("3D, rolagem entre seções e case guiado", async ({ page }) => {
     return story.offsetTop + (story.offsetHeight - innerHeight) * 0.5;
   });
   await scrollPage(caseTop);
-  await expect(page.locator('.case-steps [aria-current="step"]')).toContainText(
+  await expect(page.locator('#case [aria-current="step"]')).toContainText(
     "Catálogo",
   );
-  await expect(page.locator('.nav-links a[href="#case"]')).toHaveAttribute(
+  await expect(page.locator('header a[href="#case"]')).toHaveAttribute(
     "aria-current",
     "location",
   );
 
-  const aboutTop = await page.locator("#sobre").evaluate((el) => (el as HTMLElement).offsetTop);
+  const aboutTop = await page
+    .locator("#sobre")
+    .evaluate((el) => (el as HTMLElement).offsetTop);
   await scrollPage(aboutTop);
-  await expect(page.locator('.nav-links a[href="#sobre"]')).toHaveAttribute(
+  await expect(page.locator('header a[href="#sobre"]')).toHaveAttribute(
     "aria-current",
     "location",
   );
-  await expect(page.locator(".rail")).toHaveAttribute("data-visible", "true");
+  await expect(page.locator("[data-rail]")).toHaveAttribute(
+    "data-visible",
+    "true",
+  );
 
   await scrollPage(0);
-  await expect(page.locator(".nav-links a[aria-current]")).toHaveCount(0);
+  await expect(page.locator("header a[aria-current]")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
