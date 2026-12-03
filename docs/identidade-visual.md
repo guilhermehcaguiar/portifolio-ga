@@ -28,10 +28,10 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
   - nome da abertura: peso 850 / 300, largura 125, `clamp(44px, 6.4vw, 94px)`;
   - títulos de seção: forte 800 + parte leve 300, largura 118, `clamp(38px, 5vw, 72px)`;
   - texto: largura 100, 17 px, entrelinha 1,55.
-- **Martian Mono** (`--font-mono`), largura 87, 11–12 px: numeração de seções (`01 / Projetos`), rótulos, filtros, etiquetas e dicas.
+- **JetBrains Mono** (`--font-mono`), 11–12 px (trocou a Martian Mono em 03/12/2026, aprovada após comparação lado a lado): numeração de seções (`01 / Projetos`), rótulos, filtros, etiquetas e dicas.
 
 ## Componentes
-- **Navbar:** fixa, translúcida com blur; links com sublinhado que se desenha; botão de navegação rápida (`/` no desktop, lupa no toque), PT/EN, tema e menu em tela cheia abaixo de 900 px (painel fora da navbar, fundo travado e inerte). Alvos de 44 px no celular. Barra de progresso de 1 px na base.
+- **Navbar:** fixa, translúcida com blur; links com sublinhado que se desenha; botão de busca com lupa, a palavra "Buscar" e a tecla `/` no desktop; abaixo de 900 px a busca sai da barra e vira o item "Buscar no site" no fim do menu. PT/EN, tema e menu em tela cheia abaixo de 900 px (painel fora da navbar, fundo travado e inerte). Alvos de 44 px no celular. Barra de progresso de 1 px na base.
 - **Favicon e imagem social:** fundo papel, "GA" em peso forte e ponto azul; o favicon troca de cores com o tema do sistema.
 - **Abertura:** fixa no desktop. Nome em duas linhas, texto e duas ações à esquerda; ilustração 3D de três camadas à direita (banco de dados, API, interface) com legenda; três fatos confirmados na base.
 - **Seções:** grade de 200 px (numeração mono) + conteúdo; respiro de 120 px (88 px no celular).
@@ -116,4 +116,4 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 | `--duration-scene` | 600 ms | Fade do 3D |
 | `--duration-entrance` / `--duration-reveal` / `--duration-draw` | 800 / 900 / 1200 ms | Entrada da abertura, títulos, linha do índice |
 
-Hover com deslocamento só em dispositivos com mouse. O nome da abertura tem folga inferior na máscara para as descendentes (o "g" de Aguiar).
+Hover com deslocamento só em dispositivos com mouse. O nome da abertura sobe de uma máscara (`clip-path`) que é liberada ao fim da entrada, para não cortar as descendentes (o "g" de Aguiar) em nenhuma fonte ou navegador; com movimento reduzido não há máscara.

@@ -15,7 +15,7 @@ Portfólio pessoal de desenvolvimento de software, disponível em português (`/
 
 ## Tecnologias
 
-Next.js App Router, React, TypeScript, CSS com tokens (sem framework de utilitários), Archivo e Martian Mono via `next/font`, three.js para a cena 3D e Lenis para a rolagem suave. Testes de navegador com Playwright.
+Next.js App Router, React, TypeScript, CSS com tokens (sem framework de utilitários), Archivo e JetBrains Mono via `next/font`, three.js para a cena 3D e Lenis para a rolagem suave. Testes de navegador com Playwright.
 
 As dependências estão em [package.json](package.json) e as versões resolvidas em [package-lock.json](package-lock.json). Use npm e mantenha o lockfile versionado.
 
@@ -30,7 +30,7 @@ npm run dev
 
 O endereço padrão é http://localhost:3000. Se a porta estiver ocupada, consulte a URL exibida no terminal. A prévia usada durante o desenvolvimento pode estar em outra porta.
 
-O projeto carrega Archivo e Martian Mono com `next/font`; a primeira compilação precisa acessar o provedor das fontes. Em produção, as fontes são servidas pelo próprio site.
+O projeto carrega Archivo e JetBrains Mono com `next/font`; a primeira compilação precisa acessar o provedor das fontes. Em produção, as fontes são servidas pelo próprio site.
 
 ## Variáveis de ambiente
 

@@ -2,7 +2,7 @@
 
 ## Stack
 
-Next.js 16.4.6, React 19.3.0, TypeScript, CSS com tokens, Archivo/Martian Mono (`next/font`), three.js 0.187.0 e Lenis 1.3.27. Tailwind CSS e Simple Icons foram removidos no redesign de 02/12/2026. Playwright é dependência de desenvolvimento para checks de navegador. Node.js 22 é a versão de referência da CI e da produção. Use `npm ci` para reproduzir o lockfile.
+Next.js 16.4.6, React 19.3.0, TypeScript, CSS com tokens, Archivo/JetBrains Mono (`next/font`), three.js 0.187.0 e Lenis 1.3.27. Tailwind CSS e Simple Icons foram removidos no redesign de 02/12/2026. Playwright é dependência de desenvolvimento para checks de navegador. Node.js 22 é a versão de referência da CI e da produção. Use `npm ci` para reproduzir o lockfile.
 
 Next.js e eslint-config-next passaram de 16.4.0 para 16.4.3 em 26/10/2026 para corrigir vulnerabilidades reportadas pelo npm audit, não apenas por atualização de versão. A dependência transitiva Zod também recebeu correção compatível. O audit terminou sem vulnerabilidades conhecidas.
 
@@ -102,7 +102,7 @@ Aprovado pelo usuário a partir do mockup v2. Implementado na branch `feat/redes
 | `components/projects/case-study.tsx` | Case preso na tela com etapas guiadas pela rolagem. |
 | `components/scroll-scenes.tsx` | Um rAF por quadro: recuo da abertura, folha com raio, recuo ao sair, progresso. |
 | `components/smooth-scroll.tsx` | Lenis + `scrollToTarget()`/`focusSection()` compartilhados. |
-| `components/command-palette.tsx` | `<dialog>` com `/` ou Ctrl/⌘+K. |
+| `components/command-palette.tsx` | `<dialog>` com `/` ou Ctrl/⌘+K; ao fechar, o foco volta a quem abriu (ou vai ao destino do comando escolhido). |
 | `components/section-rail.tsx`, `navbar.tsx` | Leem a seção ativa de `lib/active-section.ts` (uma escuta de rolagem para todos, via `useSyncExternalStore`). |
 | `lib/theme.ts` | Script anterior à pintura, leitura e troca do tema. |
 | `lib/ui-events.ts` | Eventos entre componentes distantes: abrir paleta, aviso, copiar e-mail. |

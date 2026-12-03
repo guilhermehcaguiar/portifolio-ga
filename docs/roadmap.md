@@ -158,3 +158,11 @@ Auditoria do site publicado com taste-skill, ui-ux-pro-max:brand e ui-ux-pro-max
 12. Lighthouse mobile no build local de produção: desempenho 97, acessibilidade 100, boas práticas 100, SEO 100 (LCP 2,4 s, TBT 80 ms, CLS 0). Nomes acessíveis do seletor de idioma e do e-mail alinhados ao texto visível. A medição no domínio publicado e o teste em Safari real continuam pendentes.
 
 Lint, typecheck, build e 37 testes aprovados.
+
+### Busca unificada e nome da abertura — 03/12/2026
+
+Publicado direto na `main` (`d989e46`). Busca: lupa + "Buscar" + `/` no desktop; no celular, item "Buscar no site" dentro do menu (sem botão separado na barra). A máscara do nome é liberada ao fim da entrada. Ao fechar a busca, o foco volta ao botão que a abriu (antes ficava no campo da busca fechada e a tecla `/` parava de funcionar).
+
+### Fonte mono: JetBrains Mono — 03/12/2026
+
+Martian Mono trocada por JetBrains Mono em todo o site (rótulos, numeração, tecnologias, atalhos, cena 3D) e na imagem social, após comparação lado a lado de três opções (atual, site todo, só no código). O ajuste de largura `wdth` 87 da classe `.mono` saiu, porque a JetBrains não tem esse eixo.

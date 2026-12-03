@@ -149,7 +149,6 @@ main section[tabindex="-1"]:focus {
 .mono {
   font-family: var(--mono-face);
   font-size: 12px;
-  font-variation-settings: "wdth" 87;
 }
 
 .muted {

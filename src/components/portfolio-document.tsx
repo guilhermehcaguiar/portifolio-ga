@@ -1,4 +1,4 @@
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
@@ -30,10 +30,10 @@ const display = Archivo({
   axes: ["wdth"],
   display: "swap",
 });
-const mono = Martian_Mono({
+// JetBrains Mono para rótulos, numeração, tecnologias e atalhos.
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
 });
 

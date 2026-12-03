@@ -30,11 +30,11 @@ function slab(y, top, left, right) {
 }
 
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@75..112.5,400..500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400..500&display=block" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#F4F3EF;color:#121211;font-family:Archivo,sans-serif;display:grid;grid-template-columns:1fr 440px;padding:64px 72px;position:relative}
-.mono{font-family:"Martian Mono",monospace;font-size:20px;font-variation-settings:"wdth" 87;color:#646360}
+.mono{font-family:"JetBrains Mono",monospace;font-size:20px;color:#646360}
 .brand{font-weight:800;font-size:34px;font-variation-settings:"wdth" 112;letter-spacing:-.02em}
 .dot{color:#2557E8}
 h1{font-weight:850;font-variation-settings:"wdth" 125;font-size:104px;line-height:.9;letter-spacing:-.04em;margin:56px 0 28px}
