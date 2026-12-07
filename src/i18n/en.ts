@@ -52,6 +52,14 @@ export const en: Dictionary = {
     },
     website: "Visit website",
     repository: "View code",
+    detail: {
+      context: "Context",
+      contribution: "Contribution",
+      result: "Result",
+      close: "Close",
+      github: "View on GitHub",
+      site: "View site",
+    },
   },
   case: {
     lead: "A football jersey e-commerce site. I planned, built and shipped it on my own, from organizing the pages to deploying on Vercel.",

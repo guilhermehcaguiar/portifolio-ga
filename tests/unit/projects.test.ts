@@ -42,7 +42,7 @@ describe("toProjectEntries", () => {
         getPortfolio(locale).projectIndex,
         dict.projects.kinds,
       );
-      expect(entries).toHaveLength(8);
+      expect(entries).toHaveLength(7);
       for (const entry of entries) {
         expect(entry.href).toMatch(/^(#case|https:\/\/)/);
         expect(entry.kindLabel).toBe(dict.projects.kinds[entry.kind]);

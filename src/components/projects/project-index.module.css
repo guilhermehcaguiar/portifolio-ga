@@ -85,17 +85,20 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-.indexName a::after {
+.indexName a::after,
+.indexOpen::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.indexName a:focus-visible {
+.indexName a:focus-visible,
+.indexOpen:focus-visible {
   outline: none;
 }
 
-.indexRow:has(a:focus-visible) {
+.indexRow:has(a:focus-visible),
+.indexRow:has(.indexOpen:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -108,6 +111,17 @@
   .indexRow:hover .indexArrow {
     transform: translate(3px, -3px);
   }
+}
+
+.indexOpen {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .indexType {
@@ -235,6 +249,8 @@
   .indexThumb {
     position: relative;
     display: block;
+    /* O toque na miniatura também abre o card (overlay de .indexOpen). */
+    pointer-events: none;
     grid-column: 3;
     grid-row: 1 / 4;
     align-self: center;
@@ -302,5 +318,275 @@
 
   .indexArrow {
     grid-column: 6;
+  }
+}
+
+/* Cartão de detalhe (diálogo nativo) */
+.detail {
+  width: min(640px, calc(100vw - 24px));
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.25);
+}
+
+:global([data-theme="dark"]) .detail {
+  box-shadow: none;
+}
+
+.detail::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.detail[open] {
+  animation: detail-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.detail[open]::backdrop {
+  animation: detail-fade 220ms ease-out;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes detail-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes detail-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.detailBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailGrip {
+  display: none;
+}
+
+.detailClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--mono-face);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.detailClose:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.detailClose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.detailImage {
+  position: relative;
+  flex: none;
+  /* Proporção das artes de projeto (1200×630): a imagem aparece inteira. */
+  aspect-ratio: 40 / 21;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.detailImage img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.detailHead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 28px 24px;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 44px;
+  padding-right: 80px;
+  margin: -10px 0 -4px;
+}
+
+.detailIndex {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.detailTitle {
+  font-size: clamp(30px, 7vw, 44px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.detailLead {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.detailRows {
+  padding: 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.detailRows:empty {
+  display: none;
+}
+
+.detailSection {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detailSection:last-child {
+  border-bottom: 0;
+}
+
+.detailSection h4 {
+  padding-top: 3px;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.detailText {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.detailTech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 28px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.detailTech :global(.chip) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  color: var(--ink);
+}
+
+.detailActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+@media (max-width: 559px) {
+  .detailSection {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  .detail {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .detail[open] {
+    animation-name: detail-sheet;
+  }
+
+  .detailGrip {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 4px;
+    margin: 8px auto -12px;
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .detailHead,
+  .detailTech,
+  .detailActions {
+    padding-inline: 20px;
+  }
+
+  .detailRows {
+    padding-inline: 20px;
+  }
+
+  .detailActions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail[open],
+  .detail[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* A dica "Esc" só faz sentido com teclado; no toque fica só o ✕. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .detailEsc {
+    display: none;
   }
 }

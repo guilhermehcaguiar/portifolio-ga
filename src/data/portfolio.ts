@@ -191,27 +191,6 @@ export const projects: ProjectsData = {
   ],
   secondary: [
     {
-      key: "vetcare",
-      name: "VetCare",
-      type: "Sistema veterinário",
-      description:
-        "Sistema acadêmico de gestão veterinária com gerenciamento de consultas, pacientes, tutores e prontuários.",
-      technologies: [
-        "React",
-        "Vite",
-        "React Router",
-        "Tailwind CSS",
-        "Python",
-        "Django",
-        "Django REST Framework",
-        "SQLite",
-      ],
-      // PENDÊNCIA A5 — deploy público não confirmado.
-      deployUrl: null,
-      kind: "academic",
-      repositoryUrl: "https://github.com/guilhermehcaguiar/VetCare",
-    },
-    {
       key: "forma-store",
       name: "FORMA Store",
       type: "Loja institucional",
@@ -384,11 +363,6 @@ const englishProjects: Record<ProjectKey, ProjectCopy> = {
       "Bring together automotive application data and filter references for everyday lookup.",
     result:
       "Improves the lookup workflow and accuracy when identifying filter references, with vehicle-guided search and cross-references.",
-  },
-  vetcare: {
-    type: "Veterinary system",
-    description:
-      "An academic veterinary management system covering appointments, patients, owners and medical records.",
   },
   "beyond-the-prompt": {
     type: "AI education platform",

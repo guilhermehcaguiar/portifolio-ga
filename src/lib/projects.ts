@@ -16,6 +16,15 @@ export interface ProjectEntry {
   /** Abre em nova aba (site ou repositório externo). */
   external: boolean;
   image?: string;
+  imageAlt?: string;
+  description: string | null;
+  context?: string;
+  contribution?: string;
+  result?: string;
+  repositoryUrl: string | null;
+  deployUrl: string | null;
+  /** Case em destaque: mantém a âncora em vez de abrir o cartão. */
+  isFeatured: boolean;
 }
 
 /**
@@ -42,6 +51,14 @@ export function toProjectEntries(
     kind: project.kind,
     kindLabel: kindLabels[project.kind],
     image: project.image,
+    imageAlt: project.imageAlt,
+    description: project.description,
+    context: project.context,
+    contribution: project.contribution,
+    result: project.result,
+    repositoryUrl: project.repositoryUrl,
+    deployUrl: project.deployUrl,
+    isFeatured: project.isFeatured === true,
     ...projectDestination(project),
   }));
 }

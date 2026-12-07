@@ -37,6 +37,7 @@ export default function ProjectsSection({
             total: dict.projects.total,
             filtered: dict.projects.filtered,
             newTab: dict.newTab,
+            detail: dict.projects.detail,
           }}
         />
       </div>

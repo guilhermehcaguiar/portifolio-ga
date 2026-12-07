@@ -52,6 +52,14 @@ export const ptBR: Dictionary = {
     },
     website: "Visitar site",
     repository: "Ver código",
+    detail: {
+      context: "Contexto",
+      contribution: "Contribuição",
+      result: "Resultado",
+      close: "Fechar",
+      github: "Ver no GitHub",
+      site: "Ver site",
+    },
   },
   case: {
     lead: "E-commerce de camisas de futebol. Planejei, desenvolvi e publiquei o site sozinho, da organização das páginas ao deploy na Vercel.",

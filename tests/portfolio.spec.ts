@@ -7,14 +7,14 @@ const LOCALES = [
 
 const TEXT = {
   pt: {
-    filtered: "3 de 8 projetos usam Python",
-    total: "8 projetos",
+    filtered: "2 de 7 projetos usam Python",
+    total: "7 projetos",
     contactQuery: "contat",
     copied: "E-mail copiado",
   },
   en: {
-    filtered: "3 of 8 projects use Python",
-    total: "8 projects",
+    filtered: "2 of 7 projects use Python",
+    total: "7 projects",
     contactQuery: "contact",
     copied: "Email copied",
   },
@@ -57,14 +57,14 @@ for (const locale of LOCALES) {
         await expect(page.locator(`#${id}`)).toHaveCount(1);
 
       const rows = page.locator("#projetos li[data-project]");
-      await expect(rows).toHaveCount(8);
+      await expect(rows).toHaveCount(7);
       await expect(rows.first().getByRole("link")).toHaveAttribute(
         "href",
         "#case",
       );
       await expect(
-        page.getByRole("link", { name: "TransLog" }),
-      ).toHaveAttribute("href", "https://translogbr.vercel.app/");
+        rows.filter({ hasText: "TransLog" }).getByRole("button"),
+      ).toBeVisible();
       await expect(
         page.locator('#case a[href="https://alambradowear.vercel.app/"]'),
       ).toHaveCount(1);
@@ -133,6 +133,24 @@ for (const locale of LOCALES) {
       await filter.getByRole("button").first().click();
       await expect(page.locator("li[data-project][data-dim]")).toHaveCount(0);
       await expect(status).toHaveText(text.total);
+    });
+
+    test("cartão de detalhe do projeto", async ({ page }) => {
+      await page.goto(locale.path);
+      await expect(page.locator("body")).not.toContainText(/VetCare/);
+      const row = page.locator("#projetos li[data-project='translog']");
+      await row.getByRole("button").click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await expect(
+        dialog.getByRole("heading", { name: "TransLog" }),
+      ).toBeVisible();
+      await expect(
+        dialog.locator('a[href^="https://github.com/"][target="_blank"]'),
+      ).toHaveAttribute("rel", "noopener noreferrer");
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(row.getByRole("button")).toBeFocused();
     });
 
     test("menu, idioma e paleta de comandos", async ({ page }) => {

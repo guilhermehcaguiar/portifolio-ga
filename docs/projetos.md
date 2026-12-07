@@ -8,7 +8,7 @@
 - **Estrutura de estudo de caso (futuro):**
   - Problema → Solução → Arquitetura → Tecnologias → Resultados → Imagens
 - **Restrições:** Não expor código proprietário, dados da empresa ou screenshots não autorizados
-- **Status:** Confirmado como destaque principal (substitui VetCare entre os três)
+- **Status:** Confirmado como destaque principal
 
 ### 2. AutoShop Payables
 - **Tipo:** Sistema interno (relacionado à experiência profissional)
@@ -38,7 +38,6 @@ Plataforma educacional sobre uso responsável de IA, criada em equipe como proje
 Sistema de logística acadêmico. Tem cartão próprio com acesso direto ao [site publicado](https://translogbr.vercel.app/) e ao [repositório](https://github.com/arthurniceass-jpg/translog).
 
 ## Projetos Secundários (compactos)
-- **VetCare** — sistema veterinário (informações confirmadas, consulta separada)
 - **FORMA Store** — loja institucional
 - **Orbit** — Sistema Integrado Estudantil
 
@@ -80,7 +79,6 @@ A revisão consultou a branch padrão dos oito projetos. Os cartões mostram as 
 | **AutoShop Payables** | React, Vite e Tailwind CSS na interface. Python, FastAPI, SQLAlchemy e PostgreSQL no servidor. O README ainda menciona SQLite. A lista do cartão segue o código de conexão e o driver PostgreSQL declarados na branch atual. [Interface](https://github.com/guilhermehcaguiar/AutoShop-Payables/blob/main/frontend/package.json) · [Conexão](https://github.com/guilhermehcaguiar/AutoShop-Payables/blob/main/backend/database.py) · [Dependências](https://github.com/guilhermehcaguiar/AutoShop-Payables/blob/main/backend/requirements.txt) |
 | **AutoFilter Search** | Python, Streamlit e pandas. Os catálogos são arquivos CSV consultados localmente. [Dependências](https://github.com/guilhermehcaguiar/AutoFilter-Search/blob/main/requirements.txt) · [README](https://github.com/guilhermehcaguiar/AutoFilter-Search/blob/main/README.md) |
 | **Beyond the Prompt** | Next.js com exportação estática, React, TypeScript, Tailwind CSS e ícones Lucide. [Manifesto](https://github.com/guilhermehcaguiar/beyondtheprompt/blob/main/package.json) · [Configuração](https://github.com/guilhermehcaguiar/beyondtheprompt/blob/main/next.config.ts) |
-| **VetCare** | React, Vite, React Router, Tailwind CSS e Axios na interface. Python, Django, Django REST Framework e SQLite no servidor. [Interface](https://github.com/guilhermehcaguiar/VetCare/blob/main/frontend/package.json) · [Dependências](https://github.com/guilhermehcaguiar/VetCare/blob/main/backend/requirements.txt) · [README](https://github.com/guilhermehcaguiar/VetCare/blob/main/README.md) |
 | **TransLog** | React, JavaScript, Vite, React Router e CSS na interface. Java 21, Spring Boot, Spring Security, Spring Data JPA e Flyway na API. H2 para desenvolvimento e PostgreSQL em produção, conforme o README. Frontend na Vercel e API configurada para o Render. [Interface](https://github.com/arthurniceass-jpg/translog/blob/main/frontend/package.json) · [API](https://github.com/arthurniceass-jpg/translog/blob/main/backend/pom.xml) · [README](https://github.com/arthurniceass-jpg/translog/blob/main/README.md) |
 | **FORMA Store** | React, JavaScript, Vite, React Router e CSS na interface. Node.js, Express e PostgreSQL na API. O repositório documenta as integrações de pagamento e frete em ambiente de teste e a homologação pendente. [Interface](https://github.com/guilhermehcaguiar/forma-store/blob/main/package.json) · [API](https://github.com/guilhermehcaguiar/forma-store/blob/main/server/package.json) · [README](https://github.com/guilhermehcaguiar/forma-store/blob/main/README.md) |
 | **Orbit** | TypeScript, Next.js, React e Tailwind CSS no app web. NestJS com Fastify, PostgreSQL e Drizzle ORM na API. O monorepo usa npm workspaces e Turborepo. [Web](https://github.com/guilhermehcaguiar/orbit/blob/main/apps/web/package.json) · [API](https://github.com/guilhermehcaguiar/orbit/blob/main/apps/api/package.json) · [Manifesto raiz](https://github.com/guilhermehcaguiar/orbit/blob/main/package.json) |
@@ -89,4 +87,4 @@ O endereço público do TransLog foi fornecido pelo autor e respondeu com HTTP 2
 
 ## Etiquetas do índice — 02/12/2026
 
-O índice de projetos mostra a natureza de cada projeto pelo campo `kind`: Alambrado é público; AutoShop Payables e AutoFilter Search são internos; Beyond the Prompt, TransLog, VetCare e FORMA Store são acadêmicos; Orbit é pessoal, etiqueta aprovada pelo usuário no mockup. A frase "Depois escolho a tecnologia que resolve." e os títulos "Fora do expediente", "O que uso no dia a dia" e "Índice de projetos" foram escritos no redesign e aprovados pelo usuário junto com o mockup.
+O índice de projetos mostra a natureza de cada projeto pelo campo `kind`: Alambrado é público; AutoShop Payables e AutoFilter Search são internos; Beyond the Prompt, TransLog e FORMA Store são acadêmicos; Orbit é pessoal, etiqueta aprovada pelo usuário no mockup. A frase "Depois escolho a tecnologia que resolve." e os títulos "Fora do expediente", "O que uso no dia a dia" e "Índice de projetos" foram escritos no redesign e aprovados pelo usuário junto com o mockup.

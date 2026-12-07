@@ -25,7 +25,7 @@
 
 ## Etapa A5 (executada; deploy fica na A5b)
 - **Cards clicáveis** — regra `deployUrl > repositoryUrl > não clicável`; overlay/stretched link (sem `<a>` aninhado); ação GitHub secundária quando houver deploy; indicador discreto "Site/GitHub ↗"
-- **URLs verificadas**: AutoShop-Payables, AutoFilter-Search, VetCare, TransLog (repositório do colaborador `arthurniceass-jpg`), forma-store, orbit — **Alambrado sem URL verificada** (card não clicável, sem links falsos)
+- **URLs verificadas**: AutoShop-Payables, AutoFilter-Search, TransLog (repositório do colaborador `arthurniceass-jpg`), forma-store, orbit — **Alambrado sem URL verificada** (card não clicável, sem links falsos)
 - **Stack com ícones** `[ícone] Nome`: marcas via **simple-icons** (monocromático, fill currentColor, server-rendered); conceitos (IA) e fallback via Lucide no mesmo tamanho/cor
 - **Unificações**: `src/lib/section-links.ts` (navbar+footer), `githubProfileUrl` (única fonte), conteúdo do Hero centralizado (`HeroData`)
 - **Limpeza**: globals.css sem bloco dark duplicado e sem `btn-*` mortos
@@ -36,7 +36,7 @@
 Preencher quando disponível, **somente em `src/data/portfolio.ts`** (os componentes consomem via props; sem tocar em JSX):
 
 1. **Experiência**: empresa, cargo, período, resumo e contribuições reais.
-2. **Projetos**: RESTAM — URL de repositório/deploy do **Alambrado** (card permanece não clicável) e deploys públicos dos demais quando existirem. Descrições, stacks e repositoryUrl já preenchidos com dados verificados (A5): AutoShop-Payables, AutoFilter-Search, VetCare, TransLog (repo do colaborador arthurniceass-jpg), forma-store e orbit.
+2. **Projetos**: RESTAM — URL de repositório/deploy do **Alambrado** (card permanece não clicável) e deploys públicos dos demais quando existirem. Descrições, stacks e repositoryUrl já preenchidos com dados verificados (A5): AutoShop-Payables, AutoFilter-Search, TransLog (repo do colaborador arthurniceass-jpg), forma-store e orbit.
 3. **Stack**: itens das categorias vazias "Banco de dados" e "Ferramentas".
 4. **Beyond the Code**: descrições e links dos interesses.
 5. **E-mail**: endereço real (preencher `href` com `mailto:` — o card aparece automaticamente).

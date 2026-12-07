@@ -21,7 +21,6 @@ export type ProjectKey =
   | "autoshop-payables"
   | "autofilter-search"
   | "beyond-the-prompt"
-  | "vetcare"
   | "translog"
   | "forma-store"
   | "orbit";

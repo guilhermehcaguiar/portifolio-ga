@@ -44,6 +44,14 @@ export interface Dictionary {
     kinds: Record<ProjectKind, string>;
     website: string;
     repository: string;
+    detail: {
+      context: string;
+      contribution: string;
+      result: string;
+      close: string;
+      github: string;
+      site: string;
+    };
   };
   case: {
     lead: string;

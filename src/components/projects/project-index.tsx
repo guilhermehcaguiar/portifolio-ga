@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { format } from "@/lib/format";
 import { damp, frameDelta } from "@/lib/motion";
 import type { ProjectEntry } from "@/lib/projects";
@@ -16,6 +16,14 @@ interface ProjectIndexProps {
     total: string;
     filtered: string;
     newTab: string;
+    detail: {
+      context: string;
+      contribution: string;
+      result: string;
+      close: string;
+      github: string;
+      site: string;
+    };
   };
 }
 
@@ -69,7 +77,20 @@ export default function ProjectIndex({
 }: ProjectIndexProps) {
   const [filter, setFilter] = useState<string | null>(null);
   const [peek, setPeek] = useState<ProjectEntry | null>(null);
+  const [selected, setSelected] = useState<ProjectEntry | null>(null);
   const { element: peekElement, move } = usePeek();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const node = dialog.current;
+    if (!node) return;
+    if (selected && !node.open) node.showModal();
+    if (!selected && node.open) node.close();
+  }, [selected]);
+
+  const close = () => setSelected(null);
 
   const matches = (entry: ProjectEntry) =>
     filter === null || entry.technologies.includes(filter);
@@ -137,21 +158,20 @@ export default function ProjectIndex({
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className={styles.indexName}>
-                {entry.href ? (
-                  <a
-                    href={entry.href}
-                    {...(entry.external && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
+                {entry.isFeatured && entry.href ? (
+                  <a href={entry.href}>{entry.name}</a>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.indexOpen}
+                    aria-haspopup="dialog"
+                    onClick={(event) => {
+                      trigger.current = event.currentTarget;
+                      setSelected(entry);
+                    }}
                   >
                     {entry.name}
-                    {entry.external && (
-                      <span className="sr-only">{labels.newTab}</span>
-                    )}
-                  </a>
-                ) : (
-                  entry.name
+                  </button>
                 )}
               </h3>
               <div className={styles.indexMeta}>
@@ -184,6 +204,130 @@ export default function ProjectIndex({
           );
         })}
       </ol>
+
+      <dialog
+        ref={dialog}
+        className={styles.detail}
+        aria-labelledby={titleId}
+        data-lenis-prevent
+        onClose={() => {
+          // Evento "close" chega com o modal já fechado: o fundo não está mais
+          // inerte, então o foco volta ao botão de origem (Esc, X ou fundo).
+          setSelected(null);
+          trigger.current?.focus();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
+        {selected && (
+          <div className={styles.detailBody}>
+            <span className={styles.detailGrip} aria-hidden="true" />
+            <button
+              type="button"
+              className={styles.detailClose}
+              onClick={close}
+              aria-label={labels.detail.close}
+            >
+              <span aria-hidden="true">
+                <span className={styles.detailEsc}>Esc </span>✕
+              </span>
+            </button>
+            {selected.image && (
+              <div className={styles.detailImage}>
+                <Image
+                  src={selected.image}
+                  alt={selected.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 640px"
+                />
+              </div>
+            )}
+            <div className={styles.detailHead}>
+              <div className={styles.detailMeta}>
+                <span className={`${styles.detailIndex} mono`} aria-hidden="true">
+                  {String(
+                    entries.findIndex((e) => e.key === selected.key) + 1,
+                  ).padStart(2, "0")}
+                  {" / "}
+                  {String(entries.length).padStart(2, "0")}
+                </span>
+                <span className="tag mono" data-kind={selected.kind}>
+                  {selected.kindLabel}
+                </span>
+                {selected.type && (
+                  <span className={styles.indexType}>{selected.type}</span>
+                )}
+              </div>
+              <h3 id={titleId} className={styles.detailTitle}>
+                {selected.name}
+                <span className="dot" aria-hidden="true">
+                  .
+                </span>
+              </h3>
+              {selected.description && (
+                <p className={styles.detailLead}>{selected.description}</p>
+              )}
+            </div>
+            <div className={styles.detailRows}>
+              {(
+                [
+                  ["context", labels.detail.context],
+                  ["contribution", labels.detail.contribution],
+                  ["result", labels.detail.result],
+                ] as const
+              ).map(
+                ([field, heading]) =>
+                  selected[field] && (
+                    <section key={field} className={styles.detailSection}>
+                      <h4 className="mono muted">{heading}</h4>
+                      <p className={styles.detailText}>{selected[field]}</p>
+                    </section>
+                  ),
+              )}
+            </div>
+            <ul className={styles.detailTech}>
+              {selected.technologies.map((tech) => (
+                <li key={tech} className="chip">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            {(selected.repositoryUrl || selected.deployUrl) && (
+              <div className={styles.detailActions}>
+                {selected.repositoryUrl && (
+                  <a
+                    className="btn btn-primary"
+                    href={selected.repositoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {labels.detail.github}
+                    <span className="arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                    <span className="sr-only">{labels.newTab}</span>
+                  </a>
+                )}
+                {selected.deployUrl && (
+                  <a
+                    className="btn btn-ghost"
+                    href={selected.deployUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {labels.detail.site}
+                    <span className="arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                    <span className="sr-only">{labels.newTab}</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </dialog>
 
       <div
         ref={peekElement}
