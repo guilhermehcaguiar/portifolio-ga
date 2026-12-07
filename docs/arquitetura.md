@@ -27,7 +27,7 @@ Fatos, URLs e textos pessoais vivem em `src/data/portfolio.ts`. `getPortfolio(lo
 
 Server Components por padrão. Navbar é cliente para o disclosure mobile e indicador de seção ativa; ProjectGallery gerencia galeria/ampliação; MotionEnhancements aplica entradas progressivas via IntersectionObserver. Menu com Enter/Espaço, Escape, clique fora e fechamento ao passar para desktop. Ao escolher uma seção no mobile, o foco vai para o destino, que recebe tabindex=-1. Não há focus trap, pois não é modal.
 
-Um h1 por página, headings por seção, IDs únicos, foco visível, skip-link, offsets para navbar fixa, accordion nativo e rótulos de nova aba traduzidos. mailto não abre nova aba. Respeito a prefers-reduced-motion. CTAs usam branco sobre blue-600; links de texto usam azul claro/ciano com contraste sobre o fundo escuro. Validação por navegador não equivale a certificação WCAG completa.
+Um h1 por página, headings por seção, IDs únicos, foco visível, skip-link, offsets para navbar fixa, accordion nativo e rótulos de nova aba traduzidos. mailto não abre nova aba. CTAs usam branco sobre blue-600; links de texto usam azul claro/ciano com contraste sobre o fundo escuro. Validação por navegador não equivale a certificação WCAG completa.
 
 Cards usam ações explícitas para site e GitHub; a imagem do destaque é um botão acessível para ampliar a captura em um dialog nativo. Isso facilita selecionar texto e distinguir demonstração de repositório. Secundários usam details/summary. Nenhuma URL pendente gera link falso.
 
@@ -63,15 +63,15 @@ Apresentação profissional: Software Developer / Desenvolvedor de Software. O h
 - `MotionEnhancements` observa títulos e cards abaixo da primeira viewport, aplica uma entrada de 360 ms uma única vez e desconecta o observer no unmount. Não deixa conteúdo oculto aguardando JavaScript.
 - Hero usa sequência CSS curta; cards com links respondem com elevação apenas em dispositivos com hover/ponteiro preciso; setas respondem também ao foco por teclado.
 - Menu usa transição discreta de display quando suportada. Accordion permanece details/summary, com interpolação de tamanho em navegadores compatíveis e fallback nativo nos demais.
-- prefers-reduced-motion desativa animações e transições, incluindo pseudo-elementos, dialog/backdrop e movimento no hover. Nenhuma biblioteca de animação foi adicionada.
+- Animações e 3D rodam independentemente de preferências do sistema (decisão do usuário em 07/12/2026); não há tratamento de prefers-reduced-motion. Nenhuma biblioteca de animação foi adicionada.
 
 ## Complemento: cinco efeitos de interação
 
 1. A galeria separa captura solicitada de captura exibida. Mantém a imagem anterior até o onLoad da próxima e faz crossfade de 200 ms via Web Animations API. Área com aspect-ratio fixa; cliques rápidos cancelam a transição anterior e somente o último pedido pode concluir. Falha de carregamento preserva a captura anterior.
 2. IntersectionObserver distribui atrasos de 60 ms entre cards irmãos que entram juntos na viewport, limitados a 180 ms. Cada card entra uma vez; foco por teclado elimina espera visual. Conteúdo continua visível sem JavaScript.
 3. A navbar usa um indicador decorativo compartilhado em cada conjunto de links, com transição de posição/largura de 220 ms. useLayoutEffect e ResizeObserver alinham o indicador ao link ativo no desktop e no menu mobile. aria-current continua sendo o estado acessível.
-4. Controles recebem compressão de 3% em :active, com transição curta. O efeito é desativado com movimento reduzido.
-5. O dialog usa os limites da miniatura e do modal para interpolar posição e escala na abertura (260 ms) e retorno (200 ms). Escape, backdrop e botão compartilham o fechamento; cliques repetidos são protegidos. Ativar movimento reduzido durante uma animação a finaliza imediatamente. Sem Element.animate, as operações são instantâneas.
+4. Controles recebem compressão de 3% em :active, com transição curta.
+5. O dialog usa os limites da miniatura e do modal para interpolar posição e escala na abertura (260 ms) e retorno (200 ms). Escape, backdrop e botão compartilham o fechamento; cliques repetidos são protegidos. Sem Element.animate, as operações são instantâneas.
 
 Nenhuma dependência ou biblioteca de animação foi adicionada.
 
@@ -81,8 +81,8 @@ A abertura usa a captura WebP já autorizada do catálogo do Alambrado, servida 
 
 ## Rolagem suave e revelação ao rolar — 30/11/2026
 
-- `SmoothScroll` (`src/components/smooth-scroll.tsx`): Lenis 1.3.27 fixado, com a configuração do site Atend-Car (lerp 0.09, wheelMultiplier 0.9, âncoras em 1,3 s até o `scroll-margin-top`, hash no histórico e foco no destino). Skip-link, cliques com modificador, toque e teclado continuam nativos; dialog e menu mobile excluídos; desligado com movimento reduzido.
-- `MotionEnhancements`: títulos h2 (`data-words`, palavras separadas no servidor por `RevealWords`) sobem de uma máscara; blocos `data-fade` entram com fade e 22 px, 90 ms entre irmãos. O esconderijo só vale sob `html.js`; foco por teclado revela na hora; movimento reduzido mostra tudo. A subida usa `translate` para não conflitar com o hover.
+- `SmoothScroll` (`src/components/smooth-scroll.tsx`): Lenis 1.3.27 fixado, com a configuração do site Atend-Car (lerp 0.09, wheelMultiplier 0.9, âncoras em 1,3 s até o `scroll-margin-top`, hash no histórico e foco no destino). Skip-link, cliques com modificador, toque e teclado continuam nativos; dialog e menu mobile excluídos.
+- `MotionEnhancements`: títulos h2 (`data-words`, palavras separadas no servidor por `RevealWords`) sobem de uma máscara; blocos `data-fade` entram com fade e 22 px, 90 ms entre irmãos. O esconderijo só vale sob `html.js`; foco por teclado revela na hora. A subida usa `translate` para não conflitar com o hover.
 - Ícones de marca da Stack nas cores oficiais; cor com contraste abaixo de 3:1 sobre `--surface` usa `--primary`.
 
 ## Redesign editorial — 02/12/2026
@@ -112,12 +112,12 @@ Aprovado pelo usuário a partir do mockup v2. Implementado na branch `feat/redes
 
 ### Desempenho
 - three.js fica em um pedaço próprio (cerca de 131 KB gzip), importado com `import()` quando a abertura está visível e o navegador ocioso; não entra no HTML inicial.
-- O 3D não carrega com movimento reduzido, economia de dados ou sem WebGL 2. A cena só desenha com a abertura visível, a aba em primeiro plano e antes de ser coberta; pixel ratio limitado a 1,75 e sombra 1024².
+- O 3D só depende de WebGL 2; sem ele permanece a ilustração estática. A cena só desenha com a abertura visível, a aba em primeiro plano e antes de ser coberta; pixel ratio limitado a 1,75 e sombra 1024².
 - Efeitos de rolagem leem o layout antes de escrever e animam apenas `transform`/`opacity` (e o raio de uma única seção).
 - Medição local (produção, Chromium headless, 1440 px): CLS 0, LCP ~160 ms, rolagem a 60 fps.
 
 ### Testes
-`tests/portfolio.spec.ts` (375/768/1440 px, movimento reduzido) e `tests/motion.spec.ts` (1440 px, animado, WebGL por SwiftShader). Headless, dois processos. 25 testes.
+`tests/portfolio.spec.ts` (375/768/1440 px) e `tests/motion.spec.ts` (1440 px, animado, WebGL por SwiftShader). Headless, dois processos. 25 testes.
 
 ## Animações e arquitetura — 02/12/2026
 
@@ -127,7 +127,7 @@ Aprovados pelo usuário a partir da revisão com emil:improve-animations e mattp
 - **Registro de seções (`lib/section-links.ts`):** id, rótulo, `titleId` e numeração vêm de uma lista ordenada. `PageSection` aplica id, `aria-labelledby` e foco; `SectionHeading` e `SectionIndex` leem o registro. Os rótulos repetidos do dicionário foram removidos.
 - **Quadro de rolagem (`lib/scroll-frame.ts` + `lib/scroll-progress.ts`):** uma escuta de scroll/resize e um `requestAnimationFrame` para a página; cada quadro roda todas as leituras de layout antes das escritas. Cenas, seção ativa, palco 3D e case são consumidores; os cálculos de progresso são funções puras.
 - **Física do 3D (`hero/hero-motion.ts`):** `stepMotion(estado, entrada, dt)` é puro e independente da taxa de quadros (suavização por `damp` em `lib/motion.ts`, inércia por integral exata). Em 120/144 Hz o movimento tem a mesma velocidade que em 60 Hz. A prévia do índice usa o mesmo `damp`.
-- **CSS Modules:** `globals.css` guarda tokens, base, primitivos compartilhados (`wrap`, `mono`, `btn`, `chip`, `tag`, cabeçalhos de seção), revelação dos títulos e movimento reduzido. Cada seção tem seu `*.module.css` ao lado do componente, com as próprias media queries. Testes e scripts usam atributos de dados (`data-hero-stage`, `data-project`, `data-rail`, `data-toast`…) em vez de classes.
+- **CSS Modules:** `globals.css` guarda tokens, base, primitivos compartilhados (`wrap`, `mono`, `btn`, `chip`, `tag`, cabeçalhos de seção) e revelação dos títulos. Cada seção tem seu `*.module.css` ao lado do componente, com as próprias media queries. Testes e scripts usam atributos de dados (`data-hero-stage`, `data-project`, `data-rail`, `data-toast`…) em vez de classes.
 - **Animações:** tokens `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` e escala `--duration-*`; movimentos de hover só com `(hover: hover) and (pointer: fine)`; compressão de 0,97 em chips e controles da navbar; prévia surge de 0,95; trilho e legenda animam `scaleX`; o pulso usa um pseudo-elemento com transform/opacidade.
 - **Correção:** com `display: contents` no agrupador de tipo e etiqueta, a etiqueta ocupava a coluna das tecnologias no desktop; as colunas agora são explícitas a partir de 900 px.
 

@@ -20,7 +20,6 @@ const SHEET_RADIUS = 28;
 
 export default function ScrollScenes() {
   useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = matchMedia(DESKTOP);
     const hero = document.querySelector<HTMLElement>("[data-hero-content]");
     const sheet = document.querySelector<HTMLElement>("[data-sheet]");
@@ -46,7 +45,6 @@ export default function ScrollScenes() {
       ({ sheetTop, bottoms }, { scrollY, viewport, maxScroll }) => {
         if (progress)
           progress.style.transform = `scaleX(${pageProgress(scrollY, maxScroll)})`;
-        if (motion.matches) return;
         if (hero && desktop.matches) {
           const p = heroProgress(scrollY, viewport);
           hero.style.transform = `translate3d(0, ${-30 * p}px, 0) scale(${1 - 0.08 * p})`;
@@ -68,11 +66,9 @@ export default function ScrollScenes() {
       reset();
       requestScrollFrame();
     };
-    motion.addEventListener("change", change);
     desktop.addEventListener("change", change);
     return () => {
       stop();
-      motion.removeEventListener("change", change);
       desktop.removeEventListener("change", change);
       reset();
     };

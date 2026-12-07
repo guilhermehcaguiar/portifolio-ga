@@ -37,7 +37,6 @@ export interface HeroSceneOptions {
   labels: HeroSceneLabels;
   fonts: { display: string; mono: string };
   theme: Theme;
-  reducedMotion: boolean;
   /** 0 com a abertura inteira na tela, 1 quando ela foi coberta. */
   scrollProgress: () => number;
   /** Camada sob o ponteiro (0 a 2) ou -1. */
@@ -189,7 +188,7 @@ function drawDatabase(
 }
 
 export function createHeroScene(options: HeroSceneOptions): HeroScene {
-  const { container, labels, fonts, reducedMotion } = options;
+  const { container, labels, fonts } = options;
 
   const renderer = new WebGLRenderer({
     antialias: true,
@@ -385,20 +384,18 @@ export function createHeroScene(options: HeroSceneOptions): HeroScene {
         pointerX: pointer.x,
         pointerY: pointer.y,
         highlighted,
-        autoSpin: !reducedMotion,
+        autoSpin: true,
       },
       dt,
     );
     const { hover } = motion;
     stack.rotation.y = motion.spin + motion.tiltX * 0.25;
     stack.rotation.x = motion.tiltY * 0.08;
-    stack.position.y = reducedMotion ? 0 : Math.sin(t * 1.1) * 0.05;
+    stack.position.y = Math.sin(t * 1.1) * 0.05;
 
     const gap = 0.1 + hover * 0.42 + scroll * 1.1;
     layers.forEach((layer, i) => {
-      const intro = reducedMotion
-        ? 1
-        : easeOutQuart(clamp((t - 0.3 - i * 0.16) / 1.1));
+      const intro = easeOutQuart(clamp((t - 0.3 - i * 0.16) / 1.1));
       layer.group.position.y =
         (i - 1) * (SLAB.height + gap) +
         motion.lifts[i] +

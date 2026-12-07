@@ -3,7 +3,6 @@
    1. Tokens   2. Base   3. Primitivos   4. Navegação   5. Abertura
    6. Seções   7. Projetos   8. Case   9. Sobre, Tecnologias, Além do código
    10. Contato e rodapé   11. Paleta e aviso   12. Revelações   13. Responsivo
-   14. Movimento reduzido
    ========================================================================== */
 /* 1. Tokens ---------------------------------------------------------------- */
 
@@ -372,21 +371,5 @@ h3 {
     grid-template-columns: 1fr;
     gap: 16px;
     margin-bottom: 36px;
-  }
-}
-
-/* 14. Movimento reduzido --------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .js [data-words]:not(.is-in) .w > i {
-    transform: none;
   }
 }

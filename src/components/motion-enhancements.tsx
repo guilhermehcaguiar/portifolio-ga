@@ -4,15 +4,14 @@ import { useEffect } from "react";
 
 // Revelações ao rolar, só nos títulos ([data-words]: palavras sobem de uma
 // máscara) e na linha do índice ([data-draw]). Blocos de texto nunca ficam
-// escondidos. Sem JavaScript ou com movimento reduzido, tudo aparece direto.
+// escondidos. Sem JavaScript, tudo aparece direto.
 const TARGETS = "[data-words], [data-draw]";
 
 export default function MotionEnhancements() {
   useEffect(() => {
     const targets = [...document.querySelectorAll<HTMLElement>(TARGETS)];
     const show = (element: Element) => element.classList.add("is-in");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       targets.forEach(show);
       return;
     }

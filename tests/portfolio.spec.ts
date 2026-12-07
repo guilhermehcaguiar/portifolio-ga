@@ -88,19 +88,13 @@ for (const locale of LOCALES) {
         overflow: false,
       });
 
-      // Movimento reduzido: sem 3D, ilustração estática e sem animação no nome.
+      // Animações sempre ativas; o 3D depende só do WebGL 2 do navegador,
+      // então a abertura mostra o palco em qualquer estado.
+      await expect(page.locator("[data-hero-stage]")).toBeVisible();
       await expect(page.locator("[data-hero-stage]")).toHaveAttribute(
         "data-status",
-        "static",
+        /^(static|loading|ready)$/,
       );
-      await expect(page.locator("[data-hero-stage] canvas")).toHaveCount(0);
-      await expect(page.locator("[data-hero-stage] svg")).toBeVisible();
-      expect(
-        await page
-          .locator("h1 i")
-          .first()
-          .evaluate((node) => getComputedStyle(node).animationName),
-      ).toBe("none");
 
       const shot = page.locator("#case img").first();
       await shot.scrollIntoViewIfNeeded();

@@ -281,12 +281,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :global(.js) .index[data-draw]:not(:global(.is-in))::before {
-    transform: none;
-  }
-}
-
 /* Desktop: colunas fixas. O tipo e a etiqueta vivem num agrupador
    (display: contents) para o layout do celular; sem posição explícita,
    a etiqueta ocuparia a coluna das tecnologias. */
@@ -574,13 +568,6 @@
   .detailActions .btn {
     flex: 1;
     justify-content: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .detail[open],
-  .detail[open]::backdrop {
-    animation: none;
   }
 }
 

@@ -5,7 +5,7 @@ import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
 // Rolagem com inércia na roda do mouse e âncoras suaves. Toque e teclado
-// continuam nativos; movimento reduzido desliga tudo.
+// continuam nativos.
 const ANCHOR_DURATION = 1.3;
 
 let lenis: Lenis | null = null;
@@ -48,10 +48,8 @@ function anchorTarget(link: HTMLAnchorElement) {
 
 export default function SmoothScroll() {
   useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-
     const start = () => {
-      if (lenis || motion.matches) return;
+      if (lenis) return;
       lenis = new Lenis({
         lerp: 0.09,
         smoothWheel: true,
@@ -82,14 +80,10 @@ export default function SmoothScroll() {
       focusSection(target);
     };
 
-    const change = () => (motion.matches ? stop() : start());
-
     start();
     document.addEventListener("click", click);
-    motion.addEventListener("change", change);
     return () => {
       document.removeEventListener("click", click);
-      motion.removeEventListener("change", change);
       stop();
     };
   }, []);

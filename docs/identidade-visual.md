@@ -36,7 +36,7 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 - **Abertura:** fixa no desktop. Nome em duas linhas, texto e duas ações à esquerda; ilustração 3D de três camadas à direita (banco de dados, API, interface) com legenda; três fatos confirmados na base.
 - **Seções:** grade de 200 px (numeração mono) + conteúdo; respiro de 120 px (88 px no celular).
 - **Índice de projetos:** linhas com número, nome, tipo, tecnologias, etiqueta (`Público`, `Interno`, `Acadêmico`, `Pessoal`) e seta. Filtro por tecnologia em chips; prévia flutuante com captura real ou cartão tipográfico.
-- **Card de projeto:** diálogo nativo em `--paper`, borda de 1 px, raio 6 px, até 640 px e 88 dvh com rolagem interna. Cabeçalho mono (índice `05 / 07`, etiqueta, tipo), nome em Archivo 800 largo com ponto azul, imagem 16:10 sem margem no topo, linhas Contexto/Contribuição/Resultado separadas por filetes (rótulo mono à esquerda, uma coluna abaixo de 560 px), tecnologias em chips e rodapé fixo com botão primário "Ver no GitHub ↗" e secundário com contorno. Fundo com tinta translúcida e blur leve; entrada com fade + subida de 12 px e escala .98 → 1 (220 ms). Abaixo de 640 px vira bottom sheet com alça e sobe de baixo; sem animação em `prefers-reduced-motion`.
+- **Card de projeto:** diálogo nativo em `--paper`, borda de 1 px, raio 6 px, até 640 px e 88 dvh com rolagem interna. Cabeçalho mono (índice `05 / 07`, etiqueta, tipo), nome em Archivo 800 largo com ponto azul, imagem 16:10 sem margem no topo, linhas Contexto/Contribuição/Resultado separadas por filetes (rótulo mono à esquerda, uma coluna abaixo de 560 px), tecnologias em chips e rodapé fixo com botão primário "Ver no GitHub ↗" e secundário com contorno. Fundo com tinta translúcida e blur leve; entrada com fade + subida de 12 px e escala .98 → 1 (220 ms). Abaixo de 640 px vira bottom sheet com alça e sobe de baixo.
 - **Case:** passos numerados com barra de progresso azul e janela de navegador com as capturas.
 - **Botões:** primário em `--ink` (hover em `--accent`), secundário com contorno; raio 6 px; compressão para `scale(.97)` ao pressionar.
 - **Raios:** 6 px (controles), 10 px (janelas), 12 px (paleta); chips em pílula.
@@ -47,7 +47,7 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 - Abertura recua (escala 0,92 e opacidade) enquanto Projetos desliza por cima com cantos de 28 px que se alinham ao topo; conteúdo de cada seção recua ao sair.
 - Case: a seção fica presa por três telas e a rolagem troca as capturas.
 - Somente `transform`, `opacity` e uma variável de raio são animados na rolagem.
-- `prefers-reduced-motion`: sem 3D (ilustração SVG estática), sem Lenis, sem animações nem transições.
+- Animações, transições, Lenis e 3D rodam independentemente de preferências do sistema (decisão do usuário em 07/12/2026); o 3D só depende de WebGL 2 (sem ele, fica a ilustração SVG estática).
 
 ## Acessibilidade
 - Contraste AA nos dois temas; foco visível em `--accent`; skip-link; um `h1`.
@@ -76,7 +76,7 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 - Coluna visual maior e centralizada verticalmente, com proporção original das imagens, borda discreta e seletor de captura. Tecnologias seguem uma por linha.
 - Visitar site é ação primária; GitHub é secundária quando há demonstração. Cards irmãos alinham as ações pela base.
 - Navbar marca a seção atual com texto e sublinhado ciano. Hover de cards interativos sobe 3 px; setas deslocam 2 px; entradas usam até 12 px.
-- Movimento reduzido respeitado globalmente; foco e controles permanecem funcionais.
+- Animações rodam independentemente de preferências do sistema (decisão do usuário em 07/12/2026); foco e controles permanecem funcionais.
 
 ## Complemento de movimento autorizado
 
@@ -85,14 +85,14 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 - Navbar: um sublinhado compartilhado desliza entre links, em vez de reaparecer em cada um.
 - Controles: compressão discreta para scale(.97) durante o pressionamento.
 - Imagem ampliada: modal cresce a partir da miniatura e retorna a ela ao fechar.
-- Movimento reduzido cobre tanto CSS quanto animações JavaScript e alterações da preferência durante o uso.
+- As animações (CSS e JavaScript) não consultam preferências de movimento do sistema.
 
 ## Refinamento do portfólio — 25/11/2026
 
 - A abertura tem uma apresentação mais curta e uma prévia clicável com a captura real do catálogo do Alambrado. A composição fica lado a lado a partir de 768 px e empilha texto, ações e prévia no celular.
 - O case começa pela contribuição confirmada e pelas ações de site e código. A galeria fica ao lado no desktop e vem logo depois no celular. Contexto, resultado e tecnologias completam o case, com as tecnologias mantidas uma por linha.
 - A hierarquia usa títulos descritivos. Os outros projetos usam cartões e uma lista expansível contínua. Sobre, Tecnologias, Além do código e Contato alternam listas, superfícies e divisórias para diferenciar cada seção.
-- Gradientes localizados e estados de foco, seleção e carregamento dão profundidade e retorno visual. O seletor de idioma tem alvos de 44 px. A paleta GA., Geist e a preferência por movimento reduzido continuam como base.
+- Gradientes localizados e estados de foco, seleção e carregamento dão profundidade e retorno visual. O seletor de idioma tem alvos de 44 px. A paleta GA. e Geist continuam como base.
 
 - O card do Alambrado usa uma prévia de até 416 px com ampliação disponível e um rodapé compacto de contexto, resultado e tecnologias. Os controles de galeria continuam com 44 px de altura.
 
@@ -117,4 +117,4 @@ Sem escolha salva, o tema segue o sistema (`prefers-color-scheme`); a escolha do
 | `--duration-scene` | 600 ms | Fade do 3D |
 | `--duration-entrance` / `--duration-reveal` / `--duration-draw` | 800 / 900 / 1200 ms | Entrada da abertura, títulos, linha do índice |
 
-Hover com deslocamento só em dispositivos com mouse. O nome da abertura sobe de uma máscara (`clip-path`) que é liberada ao fim da entrada, para não cortar as descendentes (o "g" de Aguiar) em nenhuma fonte ou navegador; com movimento reduzido não há máscara.
+Hover com deslocamento só em dispositivos com mouse. O nome da abertura sobe de uma máscara (`clip-path`) que é liberada ao fim da entrada, para não cortar as descendentes (o "g" de Aguiar) em nenhuma fonte ou navegador.

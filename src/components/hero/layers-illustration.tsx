@@ -1,7 +1,6 @@
 import styles from "./hero-stage.module.css";
 // Versão estática das três camadas, em SVG isométrico. É o que aparece antes
-// do 3D carregar e o que fica para quem prefere movimento reduzido, não tem
-// WebGL ou economiza dados. As cores vêm dos tokens do tema.
+// do 3D carregar e o que fica para quem não tem WebGL 2. As cores vêm dos tokens do tema.
 const HALF_WIDTH = 150;
 const HALF_DEPTH = 78;
 const THICKNESS = 20;

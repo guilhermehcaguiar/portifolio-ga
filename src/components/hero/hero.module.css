@@ -87,12 +87,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .heroName > span {
-    clip-path: none;
-  }
-}
-
 .heroName i {
   display: inline-block;
   font-style: normal;

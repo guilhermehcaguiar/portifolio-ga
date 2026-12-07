@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 // Sempre headless e com poucos processos, para não travar a máquina.
-// Os testes funcionais rodam com movimento reduzido (rápidos e determinísticos);
+// Animações e 3D rodam sempre, sem depender de preferências do sistema;
 // o 3D e as animações de rolagem têm um arquivo próprio, só no desktop.
 const WIDTHS = [375, 768, 1440];
 
@@ -25,7 +25,6 @@ export default defineConfig({
       use: {
         browserName: "chromium" as const,
         viewport: { width, height: 900 },
-        contextOptions: { reducedMotion: "reduce" as const },
       },
     })),
     {

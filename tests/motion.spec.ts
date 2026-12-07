@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Caminho animado (sem movimento reduzido), só no desktop: 3D, abertura que
+// Caminho animado só no desktop: 3D, abertura que
 // recua, case guiado pela rolagem e navegação ativa.
 test("3D, rolagem entre seções e case guiado", async ({ page }) => {
   const errors: string[] = [];
